@@ -25,11 +25,6 @@
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
     <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="folder" viewBox="0 0 32 28">
-      <defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#87dcff"/><stop offset="1" stop-color="#30a8f5"/></linearGradient></defs>
-      <path d="M1 6Q1 2 4 2h9l3 3h12q3 0 3 3v14q0 4-4 4H5q-4 0-4-4Z" fill="#2794dc"/>
-      <rect x="1.5" y="7" width="29" height="15" rx="2" fill="white"/><rect x="1" y="8" width="30" height="17" rx="2.5" fill="url(#blue)"/>
-    </symbol>
     <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 8v8m0 0c0-6 12-1 12-7"/></symbol>
   </svg>
   <header>
@@ -54,7 +49,8 @@
           <div class="finder">
             <div class="toolbar">
               <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="title"><svg class="folder"><use href="#folder"/></svg>Orbit</div>
+              <button id="back" aria-label="Back to parent folder" hidden><svg class="icon"><use href="#chev"/></svg></button>
+              <div class="title"><img class="folder" src="/folder.svg" alt=""><span id="current">Orbit</span></div>
               <div class="view">
                 <button aria-label="Icon view" aria-pressed="false" id="icons"><svg class="icon"><use href="#grid"/></svg></button>
                 <button aria-label="List view" aria-pressed="true" id="rows"><svg class="icon"><use href="#list"/></svg></button>
@@ -70,7 +66,7 @@
             </div>
             <div id="columns"><span>Name</span><span>Date Modified</span></div>
             <div id="files" aria-label="Example files"><noscript>Enable JavaScript to explore the sample repository.</noscript></div>
-            <div class="path"><svg class="icon"><use href="#branch"/></svg> main <b>›</b> <svg class="folder"><use href="#folder"/></svg> Orbit <b>›</b> <span id="filename"></span></div>
+            <div class="path"><svg class="icon"><use href="#branch"/></svg> main <b>›</b> <img class="folder" src="/folder.svg" alt=""> Orbit <b>›</b> <span id="filename"></span></div>
           </div>
           <aside class="inspector" aria-live="polite" aria-atomic="true">
             <div id="sample"></div><div><strong id="meaning">Added, then modified</strong><p id="explanation">Staged as a new file, then edited again.</p></div>
