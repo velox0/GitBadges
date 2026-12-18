@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>BadgeGroup</key>
-	<string>$(DEVELOPMENT_TEAM).dev.ayush.GitBadges</string>
+	<string>$(DEVELOPMENT_TEAM).com.velox0.gitbadges</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSExtension</key>

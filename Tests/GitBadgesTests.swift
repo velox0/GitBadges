@@ -64,6 +64,14 @@ final class GitBadgesTests: XCTestCase {
         XCTAssertEqual(status.changeCount, 6)
     }
 
+    func testFinderTemporaryPaths() {
+        let index = BadgeIndex(["/tmp/repo": RepositoryStatus(porcelain: Data("AM file\0".utf8))])
+        XCTAssertTrue(index.roots.contains("/private/tmp/repo"))
+        XCTAssertEqual(index.badge(for: "/private/tmp/repo/file"), FileBadge(xy: "AM"))
+        XCTAssertEqual(index.badge(for: "/tmp/repo/file"), FileBadge(xy: "AM"))
+        XCTAssertNil(index.badge(for: "/private/tmp/repo2/file"))
+    }
+
     func testWorkingTreeWithRealGit() throws {
         let fm = FileManager.default
         let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)

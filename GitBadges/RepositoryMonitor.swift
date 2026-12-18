@@ -43,7 +43,7 @@ final class RepositoryMonitor: ObservableObject {
     @Published private(set) var discovery: Task<Git.Discovery, Error>?
     private let gitQueue: OperationQueue = {
         let queue = OperationQueue()
-        queue.name = "dev.ayush.GitBadges.status"
+        queue.name = "com.velox0.gitbadges.status"
         queue.qualityOfService = .utility
         queue.maxConcurrentOperationCount = 4
         return queue
@@ -54,7 +54,7 @@ final class RepositoryMonitor: ObservableObject {
     private var pending = Set<String>()
     private var fallback: Timer?
     private var published: [String: RepositoryStatus]?
-    private let writer = DispatchQueue(label: "dev.ayush.GitBadges.writer", qos: .utility)
+    private let writer = DispatchQueue(label: "com.velox0.gitbadges.writer", qos: .utility)
 
     init() {
         paths = UserDefaults.standard.stringArray(forKey: "repositories") ?? []

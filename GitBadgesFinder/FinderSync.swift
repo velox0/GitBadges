@@ -7,9 +7,9 @@ final class FinderSync: FIFinderSync {
     private var index = BadgeIndex([:])
     private var registered = Set<FileBadge>()
     private var requested: [URL: String] = [:]
-    private let reader = DispatchQueue(label: "dev.ayush.GitBadges.reader", qos: .userInitiated)
+    private let reader = DispatchQueue(label: "com.velox0.gitbadges.reader", qos: .userInitiated)
     private var changes: DispatchSourceFileSystemObject?
-    private let log = Logger(subsystem: "dev.ayush.GitBadges", category: "Finder")
+    private let log = Logger(subsystem: "com.velox0.gitbadges", category: "Finder")
 
     override init() {
         super.init()
@@ -47,8 +47,8 @@ final class FinderSync: FIFinderSync {
         reader.async { [weak self] in
             do {
                 let snapshot = try Store.load()
-                let roots = Set(snapshot.keys.map { URL(fileURLWithPath: $0, isDirectory: true) })
                 let index = BadgeIndex(snapshot)
+                let roots = Set(index.roots.map { URL(fileURLWithPath: $0, isDirectory: true) })
                 DispatchQueue.main.async { [weak self] in self?.apply(index, roots: roots) }
             } catch {
                 self?.log.error("Cannot read GitBadges cache: \(error.localizedDescription)")

@@ -140,8 +140,16 @@ struct BadgeIndex {
 
     private let trees: [String: Tree]
 
+    var roots: Set<String> { Set(trees.keys) }
+
     init(_ repositories: [String: RepositoryStatus]) {
-        trees = repositories.mapValues { Tree(entries: $0.indexed, ignoredFolders: $0.ignoredFolders) }
+        var indexed = repositories.mapValues { Tree(entries: $0.indexed, ignoredFolders: $0.ignoredFolders) }
+        // Foundation can shorten /private/tmp to /tmp. Finder supplies the
+        // physical path, so register and match both spellings without I/O.
+        for (path, tree) in indexed where path.hasPrefix("/tmp/") || path.hasPrefix("/var/") {
+            indexed["/private" + path] = tree
+        }
+        trees = indexed
     }
 
     /// Walk ancestors to find the nearest registered root, even for nested repos.
