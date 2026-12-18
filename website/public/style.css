@@ -24,8 +24,8 @@ nav{height:80px;font-size:14px;font-weight:540;letter-spacing:-.02em}
 .eyebrow,.kicker{color:var(--blue);font-size:14px;font-weight:600;letter-spacing:-.012em}
 .eyebrow{gap:9px}
 .eyebrow svg{width:22px;height:22px}
-h1{font-size:clamp(54px,5.85vw,84px);font-weight:640;letter-spacing:-.078em;line-height:1.06;margin:22px 0 24px}
-em{font:italic 1.16em/.86 Instrument,Georgia,serif;letter-spacing:-.04em;color:#125fe6}
+h1{font-size:clamp(54px,5.85vw,84px);font-weight:640;letter-spacing:-.068em;line-height:1.06;margin:22px 0 24px}
+em{margin-left:.045em;font:italic 1.16em/.86 Instrument,Georgia,serif;letter-spacing:-.04em;color:#125fe6}
 p{color:var(--body);line-height:1.6;letter-spacing:-.014em}
 .intro>p{font-size:clamp(17px,1.38vw,20px);max-width:405px;line-height:1.55;text-wrap:pretty}
 .actions{gap:28px;margin-top:34px;font-weight:570;font-size:15px;letter-spacing:-.02em}
@@ -139,7 +139,7 @@ footer .brand{font-size:17px}
   .eyebrow{font-size:13px}.finder{font-size:13px;border-radius:16px}.toolbar{height:3.8em;gap:.5em;padding:0 1em}
   .lights{gap:5px;margin-right:.4em}.lights i{width:10px;height:10px}.file,#columns{grid-template-columns:62% 38%}
   .date{font-size:11px;padding-left:.65em}.name{gap:.4em;padding-right:.5em}.level2 .name{padding-left:3.6em}
-  .inspector{padding:13px 15px;gap:12px;right:2%;max-width:96%}.inspector strong{font-size:14px}.inspector p{font-size:12px}
+  .preview{padding-bottom:61px}.inspector{padding:13px 15px;gap:12px;right:2%;max-width:96%}.inspector strong{font-size:14px}.inspector p{font-size:12px}
   #sample{font-size:21px}.grid #files{grid-template-columns:repeat(3,1fr);grid-auto-rows:7.2em}
   .grid .name>.folder,.grid .doc{width:3.7em;height:3.7em}.grid .name .badge{top:2.6em}
   .legend{grid-template-columns:1fr}.legend>div{padding:18px 0}.section{padding-block:52px}.section-heading{margin-bottom:28px}

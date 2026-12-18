@@ -22,7 +22,7 @@ const help = {
   '−': ['Ignored', 'An ignore rule excludes this file.']
 };
 const folders = {
-  A: ['Staged addition inside', 'Expand the folder to find the new file.'],
+  A: ['Staged addition inside', 'A new file in this folder is ready to commit.'],
   M: ['Modified files inside', 'Child changes appear on parent folders.']
 };
 function badge(code) {
@@ -62,7 +62,11 @@ function render() {
     button.onclick = () => {
       stop();
       if (file.folder) {
-        if (input.value) { input.value=''; expanded.add(0); }
+        if (input.value) {
+          input.value = '';
+          selected = file;
+          revealSelection();
+        }
         if (open) expanded.delete(file.id); else expanded.add(file.id);
       }
       selected = file;
@@ -85,11 +89,21 @@ function setView(grid) {
 }
 $('#icons').onclick = () => setView(true);
 $('#rows').onclick = () => setView(false);
+function revealSelection() {
+  let depth = selected.level;
+  for (let i = selected.id - 1; i >= 0 && depth; i--) {
+    if (examples[i].level < depth) {
+      expanded.add(i);
+      depth = examples[i].level;
+    }
+  }
+}
 function search(show) {
   $('#filter').hidden = !show;
   $('#find').setAttribute('aria-expanded',String(show));
   input.value = '';
   if (show) input.focus();
+  else revealSelection();
   render();
 }
 $('#find').onclick = () => { stop(); search($('#filter').hidden); };
