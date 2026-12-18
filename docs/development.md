@@ -16,7 +16,13 @@ The Xcode build writes an atomic snapshot of repository paths and status codes t
 
 ## Distribution
 
-**Build macOS DMG** runs on native changes to `main` and on manual dispatch. It runs the tests, builds both architectures, checks the ad hoc signatures, and verifies the disk image. The `GitBadges-macOS` artifact contains the DMG and SHA-256 checksum. Builds from `main` also create a private release so future site deploys can reuse the files after the Actions artifact expires.
+**Build macOS DMG** runs only when you push a version tag such as `v1.2.3` or start it manually from GitHub Actions. Ordinary branch pushes skip packaging.
+
+- A tag matching `vMAJOR.MINOR.PATCH` publishes a private release under that tag.
+- A manual run on `main` publishes a private `preview-<run number>` release.
+- A manual run on another ref produces an Actions artifact only.
+
+The workflow runs the tests, builds both architectures, checks the ad hoc signatures and verifies the disk image. The `GitBadges-macOS` artifact contains the DMG and SHA-256 checksum. Each published release updates the download on the website.
 
 To reproduce the preview on a Mac with Xcode, run `distribution/package.sh /tmp/GitBadges-dist`.
 

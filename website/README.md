@@ -20,7 +20,9 @@ gh release download --pattern 'GitBadges.dmg*' --dir website/public/downloads
 
 ## Deployment
 
-The [website workflow](../.github/workflows/website.yml) checks pull requests and publishes `website/public/` to Cloudflare Pages when website files change on `main` or a [DMG build](../docs/development.md#distribution) succeeds on `main`. You can also run it manually on `main`.
+The [website workflow](../.github/workflows/website.yml) deploys to Cloudflare Pages when files under `website/public/` change on `main`, after a successful [app release](../docs/development.md#distribution), or when you run it manually on `main`. Website changes reuse the latest DMG. Tagged releases use the website from `main`.
+
+Pull requests that change website code or its workflow run checks only. Editing this guide or the site tests does not deploy the site.
 
 Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in GitHub Actions secrets. Grant the token Pages Edit for the hosting account. The workflow provisions the Direct Upload project and registers the custom hostname. Point `gitbadges.velox0.com` at the project's `pages.dev` address in DNS.
 
