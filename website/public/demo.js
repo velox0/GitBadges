@@ -43,7 +43,6 @@ const expanded = new Set();
 const files = $('#files');
 const input = $('#filter input');
 let selected = examples[6];
-let timer;
 function render() {
   const query = input.value.toLowerCase().trim();
   let depth = 0;
@@ -60,7 +59,6 @@ function render() {
     button.innerHTML = '<span class="name">' + icon(file) + '<span>' + file.name + '</span>' + badge(file.code)
       + '</span><span class="date">' + file.date + '</span>';
     button.onclick = () => {
-      stop();
       if (file.folder) {
         if (input.value) {
           input.value = '';
@@ -107,35 +105,9 @@ function search(show) {
   else revealSelection();
   render();
 }
-$('#find').onclick = () => { stop(); search($('#filter').hidden); };
+$('#find').onclick = () => search($('#filter').hidden);
 input.oninput = render;
 input.onkeydown = event => {
   if (event.key === 'Escape') { search(false); $('#find').focus({preventScroll:true}); }
-};
-function stop() {
-  clearInterval(timer);
-  timer = null;
-  $('#tour use').setAttribute('href','#play');
-  $('#tour span').textContent = 'Play demo';
-}
-$('#tour').onclick = () => {
-  if (timer) return stop();
-  search(false);
-  setView(false);
-  expanded.clear();
-  if (matchMedia('(max-width: 850px)').matches) $('.actions').scrollIntoView({block:'start'});
-  $('#tour use').setAttribute('href','#pause');
-  $('#tour span').textContent = 'Stop demo';
-  const sequence = [9,8,6,3,4,10,6];
-  function advance() {
-    selected = examples[sequence.shift()];
-    if (selected.id === 3) expanded.add(3);
-    if (selected.id === 10) expanded.clear();
-    render();
-    files.scrollTop = 0;
-    if (!sequence.length) stop();
-  }
-  advance();
-  timer = setInterval(advance, 2600);
 };
 render();
