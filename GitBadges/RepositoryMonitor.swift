@@ -2,20 +2,24 @@ import Foundation
 import CoreServices
 import FinderSync
 
-/// Events are delivered on the main queue. One stream covers each entire working tree.
+/// Events are delivered on the main queue. Share one stream across all roots to bound file descriptor use.
 private final class FileWatch {
     private var stream: FSEventStreamRef?
-    let changed: () -> Void
+    let changed: ([String]) -> Void
 
-    init(root: String, changed: @escaping () -> Void) {
+    init(roots: [String], changed: @escaping ([String]) -> Void) {
         self.changed = changed
+        guard !roots.isEmpty else { return }
         var context = FSEventStreamContext(version: 0, info: Unmanaged.passUnretained(self).toOpaque(),
                                            retain: nil, release: nil, copyDescription: nil)
-        let flags = kFSEventStreamCreateFlagWatchRoot | kFSEventStreamCreateFlagFileEvents
-        stream = FSEventStreamCreate(nil, { _, context, _, _, _, _ in
+        let flags = kFSEventStreamCreateFlagUseCFTypes | kFSEventStreamCreateFlagFileEvents
+        stream = FSEventStreamCreate(nil, { _, context, count, rawPaths, flags, _ in
             guard let context else { return }
-            Unmanaged<FileWatch>.fromOpaque(context).takeUnretainedValue().changed()
-        }, &context, [root] as CFArray, FSEventStreamEventId(kFSEventStreamEventIdSinceNow),
+            let watch = Unmanaged<FileWatch>.fromOpaque(context).takeUnretainedValue()
+            let paths = Unmanaged<NSArray>.fromOpaque(rawPaths).takeUnretainedValue()
+            let dropped = (0..<count).contains { flags[$0] & UInt32(kFSEventStreamEventFlagMustScanSubDirs) != 0 }
+            watch.changed(dropped ? [] : (paths as? [String] ?? []))
+        }, &context, roots as CFArray, FSEventStreamEventId(kFSEventStreamEventIdSinceNow),
         0.45, FSEventStreamCreateFlags(flags))
         if let stream {
             FSEventStreamSetDispatchQueue(stream, .main)
@@ -50,7 +54,7 @@ final class RepositoryMonitor: ObservableObject {
     }()
     @Published var message: String?
 
-    private var watches = [String: FileWatch]()
+    private var watch: FileWatch?
     private var pending = Set<String>()
     private var fallback: Timer?
     private var published: [String: RepositoryStatus]?
@@ -58,7 +62,8 @@ final class RepositoryMonitor: ObservableObject {
 
     init() {
         paths = UserDefaults.standard.stringArray(forKey: "repositories") ?? []
-        for path in paths { watch(path) }
+        observeRoots()
+        for path in paths { scan(path) }
         if paths.isEmpty { publish() }
         // Catch missed events, reconnected volumes and external worktree indexes.
         fallback = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
@@ -75,7 +80,8 @@ final class RepositoryMonitor: ObservableObject {
             }
             paths.append(path)
             UserDefaults.standard.set(paths, forKey: "repositories")
-            watch(path)
+            observeRoots()
+            scan(path)
         } catch { message = error.localizedDescription }
     }
 
@@ -91,7 +97,8 @@ final class RepositoryMonitor: ObservableObject {
             let additions = result.paths.filter { !known.contains($0) }
             paths.append(contentsOf: additions)
             UserDefaults.standard.set(paths, forKey: "repositories")
-            for path in additions { watch(path) }
+            observeRoots()
+            for path in additions { scan(path) }
             var summary: String
             if result.paths.isEmpty {
                 summary = "No Git working trees found in \(folder.lastPathComponent)."
@@ -111,7 +118,7 @@ final class RepositoryMonitor: ObservableObject {
 
     func remove(_ path: String) {
         paths.removeAll { $0 == path }
-        watches[path] = nil
+        observeRoots()
         statuses[path] = nil
         errors[path] = nil
         pending.remove(path)
@@ -126,13 +133,35 @@ final class RepositoryMonitor: ObservableObject {
         for path in paths { scan(path) }
     }
 
-    private func watch(_ path: String) {
-        watches[path] = FileWatch(root: path) { [weak self] in self?.scan(path) }
-        scan(path)
+    private func observeRoots() {
+        watch = FileWatch(roots: paths) { [weak self] events in
+            guard let self else { return }
+            // A dropped batch requires a full refresh. Otherwise scan each
+            // affected working tree once, including any enclosing repositories.
+            if events.isEmpty {
+                self.refresh()
+                return
+            }
+            let roots = Set(self.paths)
+            var affected = Set<String>()
+            for event in events {
+                var path = event
+                while !path.isEmpty {
+                    if roots.contains(path) { affected.insert(path) }
+                    if path.hasPrefix("/private/tmp/") || path.hasPrefix("/private/var/") {
+                        let alias = String(path.dropFirst("/private".count))
+                        if roots.contains(alias) { affected.insert(alias) }
+                    }
+                    if path == "/" { break }
+                    path = (path as NSString).deletingLastPathComponent
+                }
+            }
+            for path in affected { self.scan(path) }
+        }
     }
 
     private func scan(_ path: String) {
-        guard watches[path] != nil else { return }
+        guard paths.contains(path) else { return }
         guard scanning.insert(path).inserted else {
             pending.insert(path)
             return
@@ -146,7 +175,7 @@ final class RepositoryMonitor: ObservableObject {
                 }
             }
             scanning.remove(path)
-            guard watches[path] != nil else { return }
+            guard paths.contains(path) else { return }
             switch result {
             case .success(let status):
                 statuses[path] = status
