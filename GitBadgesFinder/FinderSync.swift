@@ -5,6 +5,9 @@ import OSLog
 final class FinderSync: FIFinderSync {
     private let controller = FIFinderSyncController.default()
     private var index = BadgeIndex([:])
+    private var appearance = BadgeAppearance.current
+    private var appearanceTimer: Timer?
+    private var revision = 0
     private var registered = Set<FileBadge>()
     private var requested: [URL: String] = [:]
     private let reader = DispatchQueue(label: "com.velox0.gitbadges.reader", qos: .userInitiated)
@@ -19,6 +22,21 @@ final class FinderSync: FIFinderSync {
         controller.directoryURLs = []
         observeCache()
         reload()
+        // A change to the icon style can leave the window appearance unchanged.
+        // Finder caches raster images by identifier, so refresh visible items too.
+        appearanceTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
+            self?.refreshAppearance()
+        }
+        appearanceTimer?.tolerance = 1
+    }
+
+    private func refreshAppearance() {
+        let next = BadgeAppearance.current
+        guard next != appearance else { return }
+        appearance = next
+        revision += 1
+        registered.removeAll()
+        apply(index, roots: controller.directoryURLs ?? [])
     }
 
     // Watch the directory because the app replaces the snapshot atomically.
@@ -40,7 +58,10 @@ final class FinderSync: FIFinderSync {
         changes = source
     }
 
-    deinit { changes?.cancel() }
+    deinit {
+        appearanceTimer?.invalidate()
+        changes?.cancel()
+    }
 
     private func reload() {
         // Keep decoding and folder aggregation off Finder's callback queue.
@@ -56,13 +77,14 @@ final class FinderSync: FIFinderSync {
         }
     }
 
-    // Only register combinations that occur, once per Finder process.
+    // Only register combinations that occur, once per appearance.
     private func register(_ badge: FileBadge?) -> String {
         guard let badge else { return "" }
+        let identifier = "v2-\(revision)-" + badge.identifier
         if registered.insert(badge).inserted {
-            controller.setBadgeImage(badge.image, label: badge.label, forBadgeIdentifier: badge.identifier)
+            controller.setBadgeImage(badge.image(for: appearance), label: badge.label, forBadgeIdentifier: identifier)
         }
-        return badge.identifier
+        return identifier
     }
 
     private func apply(_ next: BadgeIndex, roots: Set<URL>) {

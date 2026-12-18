@@ -1,63 +1,107 @@
 import AppKit
 import CoreText
 
+struct BadgeAppearance: Equatable {
+    let dark: Bool
+    let accent: NSColor?
+
+    static var current: BadgeAppearance {
+        // The icon preference is optional. Older systems fall back to the
+        // effective AppKit appearance and the usual Git palette.
+        let style = UserDefaults.standard.string(forKey: "AppleIconAppearanceTheme") ?? ""
+        let systemDark = NSApp?.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        let dark = style.hasSuffix("Dark") || (!style.hasSuffix("Light") && systemDark)
+        let accent = style.hasPrefix("Tinted") ? NSColor.controlAccentColor.usingColorSpace(.sRGB) : nil
+        return BadgeAppearance(dark: dark, accent: accent)
+    }
+
+    func ink(_ badge: Badge) -> NSColor {
+        if let accent {
+            return accent.blended(withFraction: dark ? 0.32 : 0.38, of: dark ? .white : .black) ?? accent
+        }
+        return badge.color(dark: dark)
+    }
+}
+
 extension Badge {
-    fileprivate var tint: NSColor {
+    fileprivate func color(dark: Bool) -> NSColor {
         let rgb: Int
         switch self {
-        case .modified: rgb = 0xFFDA47
-        case .added: rgb = 0x56E694
-        case .untracked: rgb = 0x73BCFF
-        case .renamed: rgb = 0xCAA5FF
-        case .copied: rgb = 0x51E0DA
-        case .deleted: rgb = 0xFF777A
-        case .typeChanged: rgb = 0xFFAD65
-        case .conflict: rgb = 0xFF617B
-        case .ignored: rgb = 0xADB3BC
+        case .modified: rgb = dark ? 0xFFDA3E : 0x946000
+        case .added: rgb = dark ? 0x55F39F : 0x00743A
+        case .untracked: rgb = dark ? 0x69C1FF : 0x005FBF
+        case .renamed: rgb = dark ? 0xCFACFF : 0x7135AC
+        case .copied: rgb = dark ? 0x51E0DA : 0x006864
+        case .deleted: rgb = dark ? 0xFF777A : 0xBA262F
+        case .typeChanged: rgb = dark ? 0xFFAD65 : 0xA34800
+        case .conflict: rgb = dark ? 0xFF617B : 0xC0133F
+        case .ignored: rgb = dark ? 0xADB3BC : 0x535E70
         }
         return NSColor(srgbRed: CGFloat(rgb >> 16) / 255,
                        green: CGFloat((rgb >> 8) & 255) / 255,
                        blue: CGFloat(rgb & 255) / 255, alpha: 1)
     }
-
-    var image: NSImage { FileBadge(working: self).image }
 }
 
 extension FileBadge {
-    var image: NSImage {
+    func image(for appearance: BadgeAppearance) -> NSImage {
         NSImage(size: NSSize(width: 128, height: 128), flipped: false) { bounds in
-            guard let context = NSGraphicsContext.current?.cgContext else { return false }
-            NSColor(srgbRed: 0.075, green: 0.09, blue: 0.12, alpha: 1).setFill()
-            NSBezierPath(roundedRect: bounds, xRadius: 20, yRadius: 20).fill()
-            let paired = self.staged != nil && self.working != nil
-            if let staged = self.staged {
-                self.draw(staged, in: context, center: paired ? 33 : 64, paired: paired)
-                context.setFillColor(Badge.added.tint.cgColor)
-                context.fill(CGRect(x: paired ? 8 : 20, y: 6, width: paired ? 51 : 88, height: 13))
+            guard let context = NSGraphicsContext.current?.cgContext,
+                  let first = self.staged ?? self.working else { return false }
+            let last = self.working ?? first
+            let face = appearance.dark
+                ? NSColor(srgbRed: 0.052, green: 0.065, blue: 0.10, alpha: 1)
+                : NSColor.white
+            func shade(_ badge: Badge, _ fraction: CGFloat) -> NSColor {
+                face.blended(withFraction: fraction, of: appearance.ink(badge)) ?? face
             }
-            if let working = self.working {
-                self.draw(working, in: context, center: paired ? 95 : 64, paired: paired)
+
+            // The rim follows both status colors, with a softer tint inside.
+            let tile = NSBezierPath(roundedRect: bounds, xRadius: 35, yRadius: 35)
+            NSGradient(starting: shade(first, 0.68), ending: shade(last, 0.46))?.draw(in: tile, angle: -28)
+            let inset = NSBezierPath(roundedRect: bounds.insetBy(dx: 5, dy: 5), xRadius: 30, yRadius: 30)
+            NSGradient(starting: shade(first, 0.17), ending: shade(last, 0.035))?.draw(in: inset, angle: -75)
+
+            let letters = [self.staged, self.working].compactMap { $0 }
+            let font = NSFont.systemFont(ofSize: 100, weight: .heavy)
+            let rounded = font.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: 100) } ?? font
+            let glyphs = letters.compactMap { $0.glyph(in: rounded) }
+            guard glyphs.count == letters.count else { return false }
+
+            // Fit the entire run with one scale, preserving each glyph's proportions.
+            let gap: CGFloat = letters.count == 2 ? 6 : 0
+            let width = glyphs.reduce(CGFloat.zero) { $0 + $1.boundingBoxOfPath.width }
+            let height = glyphs.map { $0.boundingBoxOfPath.height }.max()!
+            let scale = min((100 - gap) / width, (self.staged == nil ? 84 : 72) / height)
+            var x = (bounds.width - width * scale - gap) / 2
+            for (index, path) in glyphs.enumerated() {
+                let box = path.boundingBoxOfPath
+                context.saveGState()
+                context.translateBy(x: x, y: self.staged == nil ? 64 : 71)
+                context.scaleBy(x: scale, y: scale)
+                context.translateBy(x: -box.minX, y: -box.midY)
+                context.addPath(path)
+                context.setFillColor(appearance.ink(letters[index]).cgColor)
+                context.fillPath()
+                context.restoreGState()
+                if index == 0, self.staged != nil {
+                    let line = NSRect(x: x, y: letters.count == 2 ? 26 : 15,
+                                      width: box.width * scale, height: 11)
+                    appearance.ink(.added).setFill()
+                    NSBezierPath(roundedRect: line, xRadius: 5.5, yRadius: 5.5).fill()
+                }
+                x += box.width * scale + gap
             }
             return true
         }
     }
+}
 
-    // Use glyph bounds to keep both letters legible in the 10-point list slot.
-    private func draw(_ badge: Badge, in context: CGContext, center: CGFloat, paired: Bool) {
-        let font = NSFont.systemFont(ofSize: 100, weight: .heavy) as CTFont
-        var letter = badge.rawValue.utf16.first!
+private extension Badge {
+    func glyph(in font: CTFont) -> CGPath? {
+        var letter = rawValue.utf16.first!
         var glyph = CGGlyph()
-        guard CTFontGetGlyphsForCharacters(font, &letter, &glyph, 1),
-              let path = CTFontCreatePathForGlyph(font, glyph, nil) else { return }
-        let box = path.boundingBoxOfPath
-        let scale = min(103 / box.width, (staged == nil ? 96 : 86) / box.height)
-        context.saveGState()
-        context.translateBy(x: center, y: staged == nil ? 64 : 71)
-        context.scaleBy(x: paired ? 51 / box.width : scale, y: scale)
-        context.translateBy(x: -box.midX, y: -box.midY)
-        context.addPath(path)
-        context.setFillColor(badge.tint.cgColor)
-        context.fillPath()
-        context.restoreGState()
+        guard CTFontGetGlyphsForCharacters(font, &letter, &glyph, 1) else { return nil }
+        return CTFontCreatePathForGlyph(font, glyph, nil)
     }
 }

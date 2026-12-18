@@ -83,6 +83,7 @@ private func chooseRepository(_ monitor: RepositoryMonitor, recursive: Bool = fa
 private struct Dashboard: View {
     @ObservedObject var monitor: RepositoryMonitor
     @Environment(\.scenePhase) private var phase
+    @State private var appearance = BadgeAppearance.current
 
     var body: some View {
         VStack(spacing: 0) {
@@ -146,16 +147,16 @@ private struct Dashboard: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .leading), count: 3), spacing: 8) {
                 ForEach(Badge.allCases, id: \.self) { badge in
                     HStack(spacing: 6) {
-                        Image(nsImage: badge.image).resizable().frame(width: 17, height: 17)
+                        Image(nsImage: FileBadge(working: badge).image(for: appearance)).resizable().frame(width: 17, height: 17)
                         Text(badge.label)
                     }
                 }
             }.font(.callout).padding(.horizontal, 27).padding(.top, 15)
             HStack(spacing: 6) {
-                Image(nsImage: FileBadge(staged: .modified).image).resizable().frame(width: 17, height: 17)
-                Text("Green underline means staged")
+                Image(nsImage: FileBadge(staged: .modified).image(for: appearance)).resizable().frame(width: 17, height: 17)
+                Text("Underline means staged")
                 Spacer()
-                Image(nsImage: FileBadge(staged: .added, working: .modified).image)
+                Image(nsImage: FileBadge(staged: .added, working: .modified).image(for: appearance))
                     .resizable().frame(width: 17, height: 17)
                 Text("Staged first, working tree second")
             }.font(.callout).foregroundStyle(.secondary).padding(.horizontal, 27).padding(.vertical, 13)
@@ -173,6 +174,9 @@ private struct Dashboard: View {
             }.font(.caption).foregroundStyle(.secondary).padding(.horizontal, 26).padding(.vertical, 11)
         }
         .frame(minWidth: 555, minHeight: 448)
+        .onReceive(Timer.publish(every: 3, tolerance: 1, on: .main, in: .common).autoconnect()) { _ in
+            appearance = .current
+        }
         .onChange(of: phase) { _, new in if new == .active { monitor.checkExtension() } }
         .alert("GitBadges", isPresented: Binding(get: { monitor.message != nil },
                                                   set: { if !$0 { monitor.message = nil } })) {
