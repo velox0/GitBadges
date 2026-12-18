@@ -11,7 +11,7 @@ struct GitBadgesApp: App {
     @StateObject private var monitor = RepositoryMonitor()
 
     var body: some Scene {
-        WindowGroup("GitBadges") {
+        Window("GitBadges", id: "dashboard") {
             Dashboard(monitor: monitor)
         }
         .defaultSize(width: 630, height: 468)
@@ -24,6 +24,33 @@ struct GitBadgesApp: App {
                     .keyboardShortcut("r")
             }
         }
+
+        MenuBarExtra("GitBadges", systemImage: "point.3.connected.trianglepath.dotted") {
+            StatusMenu(monitor: monitor)
+        }
+    }
+}
+
+private struct StatusMenu: View {
+    @Environment(\.openWindow) private var openWindow
+    @ObservedObject var monitor: RepositoryMonitor
+
+    var body: some View {
+        Button("Open GitBadges") { showDashboard() }
+        Button("Add Repository…") {
+            showDashboard()
+            chooseRepository(monitor)
+        }.keyboardShortcut("o")
+        Button("Refresh Status") { monitor.refresh() }
+            .keyboardShortcut("r")
+        Divider()
+        Button("Quit GitBadges") { NSApp.terminate(nil) }
+            .keyboardShortcut("q")
+    }
+
+    private func showDashboard() {
+        NSApp.activate()
+        openWindow(id: "dashboard")
     }
 }
 
