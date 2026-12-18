@@ -152,7 +152,7 @@ footer .brand{font-size:17px}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 .toolbar #back[hidden],.toolbar:has(#find[aria-expanded=true]) #back{display:none}
 #back{width:1.6em;margin-right:-.6em;transform:rotate(180deg)}
-.file[aria-expanded][aria-pressed=true]{background:#dceaff;color:#142e57;box-shadow:inset 3px 0 #1769ed}
+.file[aria-expanded][aria-pressed=true]{background:#dceaff;color:#142e57}
 .file[aria-expanded][aria-pressed=true] :is(.icon,.date){color:#415572}
 .folder{object-fit:contain}
 @media(min-width:571px) and (max-width:1120px){.preview{padding-bottom:82px}.inspector{right:1%}}
