@@ -1,0 +1,21 @@
+{
+  "name": "gitbadges-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --check public/demo.js && node --test"
+  },
+  "dependencies": {
+    "@fastify/static": "11.0.0",
+    "fastify": "5.12.10"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
+}

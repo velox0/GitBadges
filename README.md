@@ -40,3 +40,9 @@ git status --porcelain=v1 -z --untracked-files=all --ignored=matching
 The host atomically writes a snapshot of repository paths and status codes to its local App Group. The sandboxed Finder Sync extension loads the cache off the main queue, indexes folder changes and looks up visible paths in memory. It never starts Git. When two monitored trees overlap, the closest registered root wins.
 
 The sibling GitBadges-Test repository contains examples, including added-and-edited.txt (AM), README.md (MM), staged.txt (A), badge-test.txt (?), Notes/changes.txt (M) and Build/Cache/ignored.txt (−). These are intentionally left in different states.
+
+## Website
+
+The [GitBadges site](https://gitbadges.velox0.com) includes an interactive sample repository. Run `npm ci`, `npm test` and `npm start` from `website/` with Node.js 24. The Fastify preview listens on 127.0.0.1 port 4173.
+
+The GitBadges website workflow checks pull requests and publishes `website/public/` to Cloudflare Pages on website changes to main. It can also be run manually on main. Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in GitHub Actions secrets, granting Pages Edit for the hosting account. The workflow provisions the Direct Upload project and registers the custom hostname. DNS must point gitbadges.velox0.com at the project's pages.dev address. The published files contain no app builds, secrets or local repository data.

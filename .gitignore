@@ -3,3 +3,7 @@ xcuserdata/
 *.xcuserstate
 DerivedData/
 build/
+website/node_modules/
+website/.wrangler/
+website/.env*
+website/.dev.vars*

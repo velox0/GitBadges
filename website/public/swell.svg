@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x1=".2" y1=".1" x2=".92" y2=".82">
+      <stop stop-color="#f6faff"/><stop offset=".4" stop-color="#e1efff"/><stop offset=".76" stop-color="#95caff"/><stop offset="1" stop-color="#6ab3ff"/>
+    </linearGradient>
+    <linearGradient id="far" x1=".15" y1=".7" x2=".86" y2=".24">
+      <stop stop-color="#addaff"/><stop offset=".42" stop-color="#60bdff"/><stop offset=".71" stop-color="#058cff"/><stop offset="1" stop-color="#4dacff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".45" y1=".32" x2=".9" y2=".8">
+      <stop stop-color="#a0eeff"/><stop offset=".27" stop-color="#489eff"/><stop offset=".6" stop-color="#115cff"/><stop offset="1" stop-color="#061cc4"/>
+    </linearGradient>
+    <linearGradient id="deep" x1=".44" y1=".38" x2=".8" y2=".86">
+      <stop stop-color="#66bdff"/><stop offset=".35" stop-color="#2882ff"/><stop offset=".65" stop-color="#234cfd"/><stop offset="1" stop-color="#2828cb"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1=".75" y1="0" x2=".84" y2=".96">
+      <stop stop-color="#85edff"/><stop offset=".21" stop-color="#4fbeff"/><stop offset=".6" stop-color="#1668ff"/><stop offset="1" stop-color="#103de9"/>
+    </linearGradient>
+    <linearGradient id="mist" x1=".23" y1="0" x2=".71" y2=".2">
+      <stop stop-color="#f8fbff"/><stop offset=".35" stop-color="#f8fbff" stop-opacity=".96"/><stop offset=".7" stop-color="#f8fbff" stop-opacity=".42"/><stop offset="1" stop-color="#f8fbff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".75" cy=".57" r=".52"><stop stop-color="white" stop-opacity=".82"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v800H0z"/>
+  <path fill="url(#far)" d="M120 800C760 765 894 215 1310 193Q1510 183 1600 55V800Z"/>
+  <path fill="url(#fold)" d="M137 800C970 735 890 203 1450 247Q1550 254 1600 281V800Z"/>
+  <path fill="url(#glow)" d="M0 0h1600v800H0z"/>
+  <path fill="url(#deep)" d="M278 800C705 700 775 465 1140 508S1450 296 1600 282V800Z"/>
+  <path fill="url(#ribbon)" d="M270 800C807 783 949 597 1142 629C1460 681 1399 420 1600 361V800Z"/>
+  <path fill="url(#fold)" d="M935 800C1140 643 1325 846 1600 556V800Z"/>
+  <path fill="url(#mist)" d="M0 0h1600v800H0z"/>
+</svg>

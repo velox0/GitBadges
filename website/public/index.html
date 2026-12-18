@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitBadges — Git status in Finder for macOS</title>
+  <link rel="canonical" href="https://gitbadges.velox0.com/">
+  <meta property="og:url" content="https://gitbadges.velox0.com/">
+  <meta property="og:image" content="https://gitbadges.velox0.com/gitbadges.png">
+  <meta name="description" content="See staged edits, untracked files and ignored folders directly in Finder. Try an interactive preview of GitBadges for macOS.">
+  <meta property="og:title" content="GitBadges — Git status, right in Finder.">
+  <meta property="og:description" content="Explore the Finder badges for your Git working tree.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/gitbadges.png">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/demo.js"></script>
+</head>
+<body id="top">
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.4q0-1.7 1.5-.8l12 7.5q1.5.9 0 1.8L8 20.4q-1.5.9-1.5-.8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 6h.5M3 12h.5M3 18h.5M8 6h13M8 12h13M8 18h13"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="folder" viewBox="0 0 32 28">
+      <defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#87dcff"/><stop offset="1" stop-color="#30a8f5"/></linearGradient></defs>
+      <path d="M1 6Q1 2 4 2h9l3 3h12q3 0 3 3v14q0 4-4 4H5q-4 0-4-4Z" fill="#2794dc"/>
+      <rect x="1.5" y="7" width="29" height="15" rx="2" fill="white"/><rect x="1" y="8" width="30" height="17" rx="2.5" fill="url(#blue)"/>
+    </symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 8v8m0 0c0-6 12-1 12-7"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="/gitbadges.png" width="46" height="46" alt="">GitBadges</a>
+      <div class="links"><a href="#preview">Preview</a><a href="#badges">Badge guide</a><a href="#setup">Setup</a></div>
+      <a class="author" href="https://velox0.com">by velox0 <svg class="icon"><use href="#up-right"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="preview">
+      <div class="wrap split">
+        <div class="intro">
+          <div class="eyebrow"><svg class="icon"><use href="#laptop"/></svg> macOS Finder extension</div>
+          <h1>Git status,<br>right in <em>Finder.</em></h1>
+          <p>See what’s modified, staged, or ignored with color-coded badges beside your files and folders.</p>
+          <div class="actions">
+            <button class="primary" id="tour"><svg class="icon"><use href="#play"/></svg><span>Play demo</span></button>
+            <a href="#setup">Setup guide <svg class="icon"><use href="#down"/></svg></a>
+          </div>
+        </div>
+        <div class="preview" aria-label="Interactive Finder preview">
+          <div class="finder">
+            <div class="toolbar">
+              <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="title"><svg class="folder"><use href="#folder"/></svg>Orbit</div>
+              <div class="view">
+                <button aria-label="Icon view" aria-pressed="false" id="icons"><svg class="icon"><use href="#grid"/></svg></button>
+                <button aria-label="List view" aria-pressed="true" id="rows"><svg class="icon"><use href="#list"/></svg></button>
+              </div>
+              <button aria-label="Search files" id="find" aria-expanded="false"><svg class="icon"><use href="#search"/></svg></button>
+            </div>
+            <div id="filter" hidden><input type="search" placeholder="Search Orbit" aria-label="Search Orbit"></div>
+            <div id="columns"><span>Name</span><span>Date Modified</span></div>
+            <div id="files" aria-label="Example files"><noscript>Enable JavaScript to explore the sample repository.</noscript></div>
+            <div class="path"><svg class="icon"><use href="#branch"/></svg> main <b>›</b> <svg class="folder"><use href="#folder"/></svg> Orbit <b>›</b> <span id="filename"></span></div>
+          </div>
+          <aside class="inspector" aria-live="polite" aria-atomic="true">
+            <div id="sample"></div><div><strong id="meaning">Added, then modified</strong><p id="explanation">Staged as a new file, then edited again.</p></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="badges" class="section wrap">
+      <div class="section-heading">
+        <div><div class="kicker">Badge guide</div><h2>Read the changes.</h2></div>
+        <p>A green underline marks a staged change. When two letters appear, read the staged change first and the working tree second.</p>
+      </div>
+      <div class="legend">
+        <div><span class="badge m">M</span><div><h3>Modified</h3><p>Edits to a tracked file.</p></div></div>
+        <div><span class="badge a staged">A</span><div><h3>Added</h3><p>A new file staged for commit.</p></div></div>
+        <div><span class="badge q">?</span><div><h3>Untracked</h3><p>A new file outside the index.</p></div></div>
+        <div><span class="badge r staged">R</span><div><h3>Renamed</h3><p>A file moved or changed names.</p></div></div>
+        <div><span class="badge c staged">C</span><div><h3>Copied</h3><p>Git detected a copy of a file.</p></div></div>
+        <div><span class="badge d">D</span><div><h3>Deleted</h3><p>A removal shown on the parent folder.</p></div></div>
+        <div><span class="badge t">T</span><div><h3>Type changed</h3><p>A file became a symlink, for example.</p></div></div>
+        <div><span class="badge u">U</span><div><h3>Conflict</h3><p>A merge needs your attention.</p></div></div>
+        <div><span class="badge minus">−</span><div><h3>Ignored</h3><p>Excluded from the change count.</p></div></div>
+      </div>
+    </section>
+    <section id="setup">
+      <div class="wrap section setup-grid">
+        <div><div class="kicker">Setup guide</div><h2>Get set up.</h2>
+          <p>For macOS 14 or later with Git installed. GitBadges is currently a private development build.</p>
+        </div>
+        <ol>
+          <li><h3>Enable the Finder extension</h3><p>Open GitBadges and click the extension status under its name. Turn on GitBadges in System Settings.</p></li>
+          <li><h3>Add a repository</h3><p>Choose <strong>Add Repository</strong> and select a local Git working tree or any folder inside it. Open the repository in Finder.</p></li>
+          <li><h3>Keep GitBadges running</h3><p>Close the window and use the menu bar icon to reopen it. GitBadges checks for changes locally and shares cached results with Finder.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="/gitbadges.png" width="34" height="34" alt="">GitBadges</a>
+    <a href="https://velox0.com">Made by velox0 <svg class="icon"><use href="#up-right"/></svg></a>
+  </footer>
+</body>
+</html>
