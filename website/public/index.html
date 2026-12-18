@@ -62,9 +62,15 @@
                 <button aria-label="Icon view" aria-pressed="false" id="icons"><svg class="icon"><use href="#grid"/></svg></button>
                 <button aria-label="List view" aria-pressed="true" id="rows"><svg class="icon"><use href="#list"/></svg></button>
               </div>
-              <button aria-label="Search files" id="find" aria-expanded="false"><svg class="icon"><use href="#search"/></svg></button>
+              <div id="filter" hidden>
+                <svg class="icon"><use href="#search"/></svg>
+                <input type="search" placeholder="Search Orbit" aria-label="Search Orbit" autocomplete="off">
+              </div>
+              <button aria-label="Search files" id="find" aria-expanded="false" aria-controls="filter">
+                <svg class="icon magnifier"><use href="#search"/></svg>
+                <svg class="icon close-search" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+              </button>
             </div>
-            <div id="filter" hidden><input type="search" placeholder="Search Orbit" aria-label="Search Orbit"></div>
             <div id="columns"><span>Name</span><span>Date Modified</span></div>
             <div id="files" aria-label="Example files"><noscript>Enable JavaScript to explore the sample repository.</noscript></div>
             <div class="path"><svg class="icon"><use href="#branch"/></svg> main <b>›</b> <svg class="folder"><use href="#folder"/></svg> Orbit <b>›</b> <span id="filename"></span></div>

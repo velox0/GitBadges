@@ -101,15 +101,16 @@ function revealSelection() {
 function search(show) {
   $('#filter').hidden = !show;
   $('#find').setAttribute('aria-expanded',String(show));
+  $('#find').setAttribute('aria-label', show ? 'Close search' : 'Search files');
   input.value = '';
-  if (show) input.focus();
+  if (show) input.focus({preventScroll:true});
   else revealSelection();
   render();
 }
 $('#find').onclick = () => { stop(); search($('#filter').hidden); };
 input.oninput = render;
 input.onkeydown = event => {
-  if (event.key === 'Escape') { search(false); $('#find').focus(); }
+  if (event.key === 'Escape') { search(false); $('#find').focus({preventScroll:true}); }
 };
 function stop() {
   clearInterval(timer);

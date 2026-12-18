@@ -49,8 +49,11 @@ p{color:var(--body);line-height:1.6;letter-spacing:-.014em}
 .toolbar button[aria-pressed=true],#find[aria-expanded=true]{background:#e4e7ed;color:#191a1e}
 .toolbar .icon{width:1.35em;height:1.35em}
 #find{width:2em}
-#filter{padding:.5em 1em;background:#f7f8fb}
-#filter input{width:100%;padding:.45em .8em;border-radius:.6em;background:#fff;border:1px solid #dfe5ef}
+#filter:not([hidden]){display:flex;align-items:center;gap:.45em;flex:1;min-width:0;background:#fff;border:1px solid #bbc8dd;border-radius:.7em;padding:0 .65em;height:2.25em;color:#53647a}
+#filter:focus-within{outline:2px solid #3884f8;outline-offset:-1px}
+#filter .icon{width:1.1em;height:1.1em}
+#filter input{width:100%;min-width:0;outline:none;color:var(--ink);font-size:max(1em,16px)}
+.toolbar:has(#find[aria-expanded=true]) :is(.title,.view,.magnifier),#find[aria-expanded=false] .close-search{display:none}
 #columns,.file{display:grid;grid-template-columns:68% 32%;align-items:center}
 #columns{font-size:.84em;color:#656974;font-weight:540;padding:.67em 1.1em .6em;margin:0 .35em;border-bottom:1px solid #e6e8ec}
 #columns span:first-child{padding-left:1.7em}
