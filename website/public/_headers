@@ -8,8 +8,8 @@
 /downloads/GitBadges.dmg
   Content-Type: application/x-apple-diskimage
   Content-Disposition: attachment; filename="GitBadges.dmg"
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: no-store
 /downloads/GitBadges.dmg.sha256
   Content-Type: text/plain; charset=utf-8
   Content-Disposition: attachment; filename="GitBadges.dmg.sha256"
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: no-store

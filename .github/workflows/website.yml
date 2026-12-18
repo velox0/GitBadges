@@ -54,6 +54,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           WRANGLER_SEND_METRICS: 'false'
         run: |
+          # Give each binary and its checksum a fresh browser cache key.
+          digest=$(sha256sum public/downloads/GitBadges.dmg | cut -c1-16)
+          sed -Ei "s|(/downloads/GitBadges[.]dmg([.]sha256)?)\"|\\1?v=$digest\"|g" public/index.html
           node cloudflare.js prepare
           ./node_modules/.bin/wrangler pages deploy public --project-name=gitbadges --branch=main --commit-hash="$GITHUB_SHA" --commit-message="Publish GitBadges website"
           node cloudflare.js domain
