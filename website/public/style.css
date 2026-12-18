@@ -29,6 +29,9 @@ em{margin-left:.045em;font:italic 1.16em/.86 Instrument,Georgia,serif;letter-spa
 p{color:var(--body);line-height:1.6;letter-spacing:-.014em}
 .intro>p{font-size:clamp(17px,1.38vw,20px);max-width:405px;line-height:1.55;text-wrap:pretty}
 .actions{margin-top:34px;font-weight:570;font-size:15px;letter-spacing:-.02em}
+.requirements{display:block;margin-top:14px;font-size:13px;line-height:1.6;color:var(--body)}
+.requirements a,.checksum{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.checksum{color:var(--blue);font-size:14px}
 .primary,.actions a{gap:9px}
 .primary{display:inline-flex;letter-spacing:-.012em;justify-content:center;padding:0 22px;height:50px;border-radius:26px;color:#fff;background:var(--blue);box-shadow:0 4px 10px #105ae025,inset 0 1px 0 #ffffff45;transition:background .2s,transform .2s}
 .primary:hover{background:#064fc7;transform:translateY(-2px);color:white}
@@ -73,12 +76,14 @@ p{color:var(--body);line-height:1.6;letter-spacing:-.014em}
 .date{padding-left:1em;font-size:.9em;color:#697080}
 .file[aria-pressed=true] .date,.file[aria-pressed=true] .icon{color:#fff}
 .doc{width:1.55em;height:1.57em;flex:none;filter:drop-shadow(0 1px 1px #0519331c)}
-.badge{font:800 1em/1 Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.02em;width:1.48em;height:1.48em;border-radius:.29em;background:#141922;flex:none;position:relative}
+.badge{font:850 1em/1 ui-rounded,"SF Pro Rounded",Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.02em;width:1.48em;height:1.48em;border-radius:27%;background:#141922;flex:none;position:relative;
+  background:linear-gradient(155deg,color-mix(in srgb,currentColor 17%,#0d111a),color-mix(in srgb,currentColor 4%,#0d111a));
+  box-shadow:inset 0 0 0 max(1px,.065em) color-mix(in srgb,currentColor 55%,#0d111a)}
 .name .badge{margin-left:auto;font-size:.91em}
-.m{color:#ffda47}.a{color:#56e694}.q{color:#73bcff}.minus{color:#adb3bc}.r{color:#caa5ff}.d{color:#ff777a}.t{color:#ffad65}.u{color:#ff617b}.c{color:#51e0da}
-.staged:after{content:"";position:absolute;bottom:8%;left:19%;width:62%;height:8%;min-height:1px;background:#56e694}
+.m{color:#ffda3e}.a{color:#55f39f}.q{color:#69c1ff}.minus{color:#adb3bc}.r{color:#cfacff}.d{color:#ff777a}.t{color:#ffad65}.u{color:#ff617b}.c{color:#51e0da}
+.staged:after{content:"";position:absolute;bottom:8%;left:19%;width:62%;height:8%;min-height:1px;border-radius:8px;background:#55f39f}
 .staged{padding-bottom:.07em}
-.double{width:2.03em;gap:.05em}
+.double{width:2.03em;gap:.05em;color:#55f39f}
 .double:after{width:39%;left:9%}
 .path{gap:.65em;height:3.45em;background:#f6f8fa;border-top:1px solid #e1e5eb;padding:0 1.6em;font-size:.8em;color:#515968}
 .path b{font-size:1.4em;color:#9da5b1;font-weight:450}
@@ -87,7 +92,7 @@ p{color:var(--body);line-height:1.6;letter-spacing:-.014em}
 .inspector strong{font-weight:650;font-size:16px;letter-spacing:-.03em}
 .inspector p{font-size:13px;margin-top:4px;line-height:1.4}
 #sample{font-size:26px;display:flex}
-#sample .badge{width:1.95em;height:1.95em;border-radius:.39em}
+#sample .badge{width:1.95em;height:1.95em;border-radius:27%}
 #sample .double{width:2.54em}
 #sample .double:after{width:30%;left:16%;bottom:16%}
 #sample .staged:not(.double):after{bottom:16%;width:48%;left:26%}

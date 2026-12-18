@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://gitbadges.velox0.com/">
   <meta property="og:url" content="https://gitbadges.velox0.com/">
   <meta property="og:image" content="https://gitbadges.velox0.com/gitbadges.png">
-  <meta name="description" content="See staged edits, untracked files and ignored folders directly in Finder. Try an interactive preview of GitBadges for macOS.">
+  <meta name="description" content="See staged edits, untracked files and ignored folders directly in Finder. Download GitBadges for macOS or try the interactive preview.">
   <meta property="og:title" content="GitBadges — Git status, right in Finder.">
   <meta property="og:description" content="Explore the Finder badges for your Git working tree.">
   <meta property="og:type" content="website">
@@ -42,8 +42,9 @@
           <h1>Git status,<br>right in <em>Finder.</em></h1>
           <p>See what’s modified, staged, or ignored with color-coded badges beside your files and folders.</p>
           <div class="actions">
-            <a class="primary" href="#setup">Setup guide <svg class="icon"><use href="#down"/></svg></a>
+            <a class="primary" href="/downloads/GitBadges.dmg" download>Download for macOS <svg class="icon"><use href="#down"/></svg></a>
           </div>
+          <small class="requirements">macOS 14+ · Apple silicon &amp; Intel · <a href="#setup">Unnotarized preview</a></small>
         </div>
         <div class="preview" aria-label="Interactive Finder preview">
           <div class="finder">
@@ -77,7 +78,7 @@
     <section id="badges" class="section wrap">
       <div class="section-heading">
         <div><div class="kicker">Badge guide</div><h2>Read the changes.</h2></div>
-        <p>A green underline marks a staged change. When two letters appear, read the staged change first and the working tree second.</p>
+        <p>An underline marks a staged change. Read paired letters from left to right, staged first. In Tinted mode, badges use your Mac’s accent color.</p>
       </div>
       <div class="legend">
         <div><span class="badge m">M</span><div><h3>Modified</h3><p>Edits to a tracked file.</p></div></div>
@@ -94,7 +95,9 @@
     <section id="setup">
       <div class="wrap section setup-grid">
         <div><div class="kicker">Setup guide</div><h2>Get set up.</h2>
-          <p>For macOS 14 or later with Git installed. GitBadges is currently a private development build.</p>
+          <p>Open the DMG and drag GitBadges into Applications. You’ll need Git from Xcode or the Command Line Tools.</p>
+          <p>This preview is ad hoc signed and hasn’t been notarized by Apple. macOS may block it from opening.</p>
+          <p><a class="checksum" href="/downloads/GitBadges.dmg.sha256" download>Download SHA-256 checksum</a></p>
         </div>
         <ol>
           <li><h3>Enable the Finder extension</h3><p>Open GitBadges and click the extension status under its name. Turn on GitBadges in System Settings.</p></li>

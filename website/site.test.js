@@ -22,10 +22,13 @@ test('all site assets load, including fonts and wallpaper', async () => {
   const css = await readFile('public/style.css', 'utf8');
   const urls = [...html.matchAll(/(?:src|href)="(\/[^"]+)"/g), ...css.matchAll(/url\(([^)]+)\)/g)];
   for (const [,url] of urls) {
+    // Preview binaries are injected from the private release at deploy time.
+    if (url.startsWith('/downloads/') && !files.includes('downloads')) continue;
     assert.ok(files.includes(url.slice(1)), url);
     const response = await app.inject(url);
     assert.equal(response.statusCode, 200, url);
-    assert.ok(response.rawPayload.length > 100);
+    if (url.endsWith('.sha256')) assert.match(response.body, /^[0-9a-f]{64}  GitBadges\.dmg\n$/);
+    else assert.ok(response.rawPayload.length > 100);
   }
 });
 
@@ -35,4 +38,13 @@ test('serve only public files', async () => {
     assert.equal(res.statusCode, 404);
     assert.match(res.body,/Page not found/);
   }
+});
+
+test('the preview links match the files published by Actions', async () => {
+  const {body} = await app.inject('/');
+  const headers = await readFile('public/_headers', 'utf8');
+  const links = [...body.matchAll(/href="(\/downloads\/[^"]+)" download/g)].map(match => match[1]);
+  assert.deepEqual(links, ['/downloads/GitBadges.dmg', '/downloads/GitBadges.dmg.sha256']);
+  for (const link of links) assert.ok(headers.includes('filename="' + link.split('/').pop() + '"'));
+  assert.match(body, /hasn’t been notarized/);
 });
