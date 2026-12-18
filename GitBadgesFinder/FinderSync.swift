@@ -25,7 +25,14 @@ final class FinderSync: FIFinderSync {
     private func observeCache() {
         guard let folder = Store.location?.deletingLastPathComponent() else { return }
         let fd = open(folder.path, O_EVTONLY)
-        guard fd >= 0 else { return }
+        guard fd >= 0 else {
+            // Finder can launch before the app has created its first snapshot.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+                self?.observeCache()
+                self?.reload()
+            }
+            return
+        }
         let source = DispatchSource.makeFileSystemObjectSource(fileDescriptor: fd, eventMask: .write, queue: .main)
         source.setEventHandler { [weak self] in self?.reload() }
         source.setCancelHandler { close(fd) }

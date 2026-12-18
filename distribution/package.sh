@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+output=${1:?Pass an output directory for the DMG and checksum}
+mkdir -p "$output"
+output=$(cd "$output" && pwd -P)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+stage="$tmp/image"
+app="$stage/GitBadges.app"
+plugin="$app/Contents/PlugIns/GitBadgesFinder.appex"
+
+xcodebuild -quiet -project GitBadges.xcodeproj -scheme GitBadges \
+    -configuration Release -destination 'generic/platform=macOS' \
+    -derivedDataPath "$tmp/build" ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO \
+    CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM='' \
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) GITBADGES_PREVIEW' build
+
+mkdir "$stage"
+ditto "$tmp/build/Build/Products/Release/GitBadges.app" "$app"
+for bundle in "$app" "$plugin"; do
+    plutil -remove BadgeGroup "$bundle/Contents/Info.plist"
+    binary="$bundle/Contents/MacOS/$(plutil -extract CFBundleExecutable raw "$bundle/Contents/Info.plist")"
+    for arch in arm64 x86_64; do
+        lipo -archs "$binary" | grep -qw "$arch"
+    done
+done
+
+# Sign inside out. No private keys or development team entitlements in CI.
+codesign --force --sign - --entitlements distribution/Finder.entitlements "$plugin"
+codesign --force --sign - "$app"
+codesign --verify --strict --deep "$app"
+ln -s /Applications "$stage/Applications"
+hdiutil create -ov -volname GitBadges -fs HFS+ -format UDZO \
+    -srcfolder "$stage" "$output/GitBadges.dmg"
+cd "$output"
+hdiutil verify GitBadges.dmg
+test "$(stat -f %z GitBadges.dmg)" -le 26214400
+shasum -a 256 GitBadges.dmg > GitBadges.dmg.sha256

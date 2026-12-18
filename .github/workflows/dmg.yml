@@ -1,0 +1,61 @@
+name: Build macOS DMG
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'GitBadges/**'
+      - 'GitBadgesFinder/**'
+      - 'GitBadges.xcodeproj/**'
+      - 'Shared/**'
+      - 'Tests/**'
+      - 'distribution/**'
+      - '.github/workflows/dmg.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitbadges-dmg-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run GitBadges tests
+        run: |
+          xcodebuild test -project GitBadges.xcodeproj -scheme GitBadges \
+            -configuration Debug -destination "platform=macOS,arch=$(uname -m)" \
+            CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM=''
+      - name: Build and verify universal disk image
+        run: distribution/package.sh dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: GitBadges-macOS
+          path: dist/GitBadges.dmg*
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    needs: package
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Preserve the download for subsequent website deployments
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" -n GitBadges-macOS
+          sha256sum -c GitBadges.dmg.sha256
+          gh release create "preview-$GITHUB_RUN_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "GitBadges preview $GITHUB_RUN_NUMBER" \
+            --notes "Universal macOS 14+ preview. Ad hoc signed and not notarized." \
+            GitBadges.dmg GitBadges.dmg.sha256
