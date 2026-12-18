@@ -2,6 +2,8 @@
 
 GitBadges shows local Git status in Finder on macOS 14 or later. Open GitBadges, click **Add Repository** (⌘O), then select a trusted working tree or a subfolder. The app resolves its Git root and remembers it. Use the arrow beside the repository to open it in Finder. The row menu can stop monitoring a repository without touching its files.
 
+Use **Add Folder…** (⇧⌘O) to search a trusted parent folder recursively. This one-time scan adds the selected folder if it is a repository and finds nested repositories, worktrees and checked-out submodules. It skips duplicate entries, symlinked folders, package contents and Git metadata. Cancel before it finishes to leave the list unchanged. Scan again to import new repositories later.
+
 GitBadges runs in the menu bar without a Dock icon. Close its window to keep updating badges in the background. Use the connected-points menu bar icon to reopen GitBadges, add a repository, refresh status or quit. Quitting stops scans and Finder may still display the last snapshot. Reopen the app to resume. Click the extension status under the app name to manage GitBadges in System Settings. Use ⌘R to refresh manually.
 
 ## Reading the badges

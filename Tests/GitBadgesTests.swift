@@ -97,4 +97,38 @@ final class GitBadgesTests: XCTestCase {
         try write("badge-test.txt", "changed")
         XCTAssertEqual(try Git.status(at: root).files["badge-test.txt"], FileBadge(staged: .added, working: .modified))
     }
+
+    func testRecursiveDiscovery() throws {
+        let fm = FileManager.default
+        let base = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try fm.createDirectory(at: base, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: base) }
+        func initialize(_ name: String, separate: Bool = false) throws -> URL {
+            let path = base.appendingPathComponent(name, isDirectory: true)
+            let git = Process()
+            git.executableURL = URL(fileURLWithPath: "/usr/bin/git")
+            var args = ["init", "-q"]
+            if separate { args.append("--separate-git-dir=" + base.appendingPathComponent("metadata").path) }
+            git.arguments = args + [path.path]
+            try git.run()
+            git.waitUntilExit()
+            XCTAssertEqual(git.terminationStatus, 0)
+            return path.resolvingSymlinksInPath()
+        }
+        let parent = try initialize("projects/One")
+        let nested = try initialize("projects/One/nested/two")
+        let worktree = try initialize("projects/.hidden/other repo", separate: true)
+        let outside = try initialize("outside")
+        _ = try initialize("projects/One/.git/should-not-appear")
+        let projects = base.appendingPathComponent("projects")
+        try fm.createSymbolicLink(at: projects.appendingPathComponent("alias"), withDestinationURL: outside)
+        try fm.createSymbolicLink(at: projects.appendingPathComponent("loop"), withDestinationURL: projects)
+        let all = try Git.discover(in: projects)
+        XCTAssertEqual(all.paths, [parent.path, nested.path, worktree.path].sorted())
+        XCTAssertEqual(all.skipped, 0)
+        XCTAssertEqual(try Git.discover(in: parent).paths, [parent.path, nested.path].sorted())
+        let empty = projects.appendingPathComponent("One/nested/two/empty")
+        try fm.createDirectory(at: empty, withIntermediateDirectories: true)
+        XCTAssertTrue(try Git.discover(in: empty).paths.isEmpty)
+    }
 }

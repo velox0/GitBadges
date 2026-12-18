@@ -40,6 +40,14 @@ final class RepositoryMonitor: ObservableObject {
     @Published private(set) var enabled = FIFinderSyncController.isExtensionEnabled
     @Published private(set) var scanning = Set<String>()
     @Published private(set) var lastUpdate: Date?
+    @Published private(set) var discovery: Task<Git.Discovery, Error>?
+    private let gitQueue: OperationQueue = {
+        let queue = OperationQueue()
+        queue.name = "dev.ayush.GitBadges.status"
+        queue.qualityOfService = .utility
+        queue.maxConcurrentOperationCount = 4
+        return queue
+    }()
     @Published var message: String?
 
     private var watches = [String: FileWatch]()
@@ -68,6 +76,36 @@ final class RepositoryMonitor: ObservableObject {
             paths.append(path)
             UserDefaults.standard.set(paths, forKey: "repositories")
             watch(path)
+        } catch { message = error.localizedDescription }
+    }
+
+    func addRecursively(_ folder: URL) async {
+        guard discovery == nil else { return }
+        let task = Task.detached(priority: .utility) { try Git.discover(in: folder) }
+        discovery = task
+        defer { discovery = nil }
+        do {
+            let result = try await task.value
+            guard !task.isCancelled else { return }
+            let known = Set(paths)
+            let additions = result.paths.filter { !known.contains($0) }
+            paths.append(contentsOf: additions)
+            UserDefaults.standard.set(paths, forKey: "repositories")
+            for path in additions { watch(path) }
+            var summary: String
+            if result.paths.isEmpty {
+                summary = "No Git working trees found in \(folder.lastPathComponent)."
+            } else if additions.isEmpty {
+                summary = "All repositories found are already in your list."
+            } else {
+                summary = additions.count == 1 ? "Added one repository." : "Added \(additions.count) repositories."
+            }
+            if result.skipped > 0 {
+                summary += " Skipped \(result.skipped) inaccessible or invalid locations."
+            }
+            message = summary
+        } catch is CancellationError {
+            return
         } catch { message = error.localizedDescription }
     }
 
@@ -100,9 +138,13 @@ final class RepositoryMonitor: ObservableObject {
             return
         }
         Task {
-            let result = await Task.detached(priority: .utility) {
-                Result { try Git.status(at: URL(fileURLWithPath: path, isDirectory: true)) }
-            }.value
+            let result: Result<RepositoryStatus, Error> = await withCheckedContinuation { continuation in
+                gitQueue.addOperation {
+                    continuation.resume(returning: Result {
+                        try Git.status(at: URL(fileURLWithPath: path, isDirectory: true))
+                    })
+                }
+            }
             scanning.remove(path)
             guard watches[path] != nil else { return }
             switch result {

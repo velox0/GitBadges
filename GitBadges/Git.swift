@@ -43,3 +43,44 @@ enum Git {
         return RepositoryStatus(porcelain: try run(root, ["status", "--porcelain=v1", "-z", "--untracked-files=all", "--ignored=matching"]))
     }
 }
+
+extension Git {
+    struct Discovery {
+        let paths: [String]
+        let skipped: Int
+    }
+
+    /// Scan the selected tree once. A .git file can mark a worktree or submodule.
+    /// Never descend into Git metadata or follow directory links outside the tree.
+    static func discover(in folder: URL) throws -> Discovery {
+        var skipped = 0
+        var roots = Set<String>()
+        let start = folder.resolvingSymlinksInPath()
+        guard start.lastPathComponent != ".git",
+              let entries = FileManager.default.enumerator(
+                at: start, includingPropertiesForKeys: [.isSymbolicLinkKey],
+                options: [.skipsPackageDescendants],
+                errorHandler: { _, _ in
+                    skipped += 1
+                    return true
+                }
+              ) else {
+            throw Failure(message: "Choose an accessible project folder outside Git metadata.")
+        }
+        for case let item as URL in entries {
+            try Task.checkCancellation()
+            guard item.lastPathComponent == ".git" else { continue }
+            entries.skipDescendants()
+            let candidate = item.deletingLastPathComponent().resolvingSymlinksInPath()
+            do {
+                guard try item.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink != true,
+                      try root(of: candidate).path == candidate.path else {
+                    skipped += 1
+                    continue
+                }
+                roots.insert(candidate.path)
+            } catch { skipped += 1 }
+        }
+        return Discovery(paths: roots.sorted(), skipped: skipped)
+    }
+}

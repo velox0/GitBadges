@@ -20,6 +20,9 @@ struct GitBadgesApp: App {
             CommandGroup(replacing: .newItem) {
                 Button("Add Repository…") { chooseRepository(monitor) }
                     .keyboardShortcut("o")
+                Button("Add Folder Recursively…") { chooseRepository(monitor, recursive: true) }
+                    .keyboardShortcut("o", modifiers: [.command, .shift])
+                    .disabled(monitor.discovery != nil)
                 Button("Refresh Status") { monitor.refresh() }
                     .keyboardShortcut("r")
             }
@@ -41,6 +44,11 @@ private struct StatusMenu: View {
             showDashboard()
             chooseRepository(monitor)
         }.keyboardShortcut("o")
+        Button("Add Folder Recursively…") {
+            showDashboard()
+            chooseRepository(monitor, recursive: true)
+        }.keyboardShortcut("o", modifiers: [.command, .shift])
+            .disabled(monitor.discovery != nil)
         Button("Refresh Status") { monitor.refresh() }
             .keyboardShortcut("r")
         Divider()
@@ -55,15 +63,20 @@ private struct StatusMenu: View {
 }
 
 @MainActor
-private func chooseRepository(_ monitor: RepositoryMonitor) {
+private func chooseRepository(_ monitor: RepositoryMonitor, recursive: Bool = false) {
     let panel = NSOpenPanel()
     panel.canChooseFiles = false
     panel.canChooseDirectories = true
     panel.canCreateDirectories = false
-    panel.prompt = "Add Repository"
-    panel.message = "Choose a trusted local Git repository or a folder inside it."
+    panel.prompt = recursive ? "Add Repositories" : "Add Repository"
+    panel.message = recursive
+        ? "Choose a trusted folder. GitBadges will scan it once and add all repositories in its subfolders."
+        : "Choose a trusted local Git repository or a folder inside it."
     if panel.runModal() == .OK, let url = panel.url {
-        Task { await monitor.add(url) }
+        Task {
+            if recursive { await monitor.addRecursively(url) }
+            else { await monitor.add(url) }
+        }
     }
 }
 
@@ -86,6 +99,17 @@ private struct Dashboard: View {
                     }.buttonStyle(.plain).help("Open System Settings")
                 }
                 Spacer()
+                if let task = monitor.discovery {
+                    ProgressView().controlSize(.small)
+                    Button("Cancel") { task.cancel() }
+                        .help("Stop searching for repositories")
+                } else {
+                    Button { chooseRepository(monitor, recursive: true) } label: {
+                        Label("Add Folder…", systemImage: "folder.badge.plus")
+                    }.controlSize(.large)
+                        .accessibilityLabel("Add Folder Recursively")
+                        .help("Add repositories recursively (⇧⌘O)")
+                }
                 Button { chooseRepository(monitor) } label: {
                     Label("Add Repository", systemImage: "plus").padding(.horizontal, 3)
                 }.buttonStyle(.borderedProminent).controlSize(.large)
@@ -139,7 +163,9 @@ private struct Dashboard: View {
             HStack {
                 Text("Keep GitBadges running to update Finder.")
                 Spacer()
-                if !monitor.scanning.isEmpty {
+                if monitor.discovery != nil {
+                    Text("Finding repositories…")
+                } else if !monitor.scanning.isEmpty {
                     Text("Checking changes…")
                 } else if let date = monitor.lastUpdate {
                     Text("Checked \(date.formatted(date: .omitted, time: .standard))").monospacedDigit()
