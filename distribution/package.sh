@@ -9,7 +9,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 stage="$tmp/image"
 app="$stage/GitBadges.app"
-plugin="$app/Contents/PlugIns/GitBadgesFinder.appex"
+plugin="$app/Contents/PlugIns/GitBadgesSync.appex"
 
 xcodebuild -quiet -project GitBadges.xcodeproj -scheme GitBadges \
     -configuration Release -destination 'generic/platform=macOS' \
