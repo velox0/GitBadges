@@ -4,7 +4,7 @@ See local Git changes directly in Finder. GitBadges runs in the menu bar on macO
 
 [Download the macOS preview](https://gitbadges.velox0.com/downloads/GitBadges.dmg) · [SHA-256 checksum](https://gitbadges.velox0.com/downloads/GitBadges.dmg.sha256) · [Try the interactive demo](https://gitbadges.velox0.com/#preview)
 
-![Finder icon view showing a staged rename with further edits, untracked Swift source, an ignored build directory, staged and unstaged edits, and an added-and-edited file](docs/screenshots/finder-icons.jpg)
+![Finder icon view showing a staged rename with further edits, untracked Swift source, an ignored build directory, staged and unstaged edits, and an added-and-edited file](docs/screenshots/finder-icons.svg)
 
 ## Get started
 
@@ -20,7 +20,7 @@ GitBadges runs in the menu bar without a Dock icon. Close its window to keep upd
 
 ## Reading the badges
 
-![Finder list view of the GitBadges repository showing an expanded source folder, file badges and folder summaries](docs/screenshots/finder-list.jpg)
+![Finder list view of the GitBadges repository showing an expanded source folder, file badges and folder summaries](docs/screenshots/finder-list.svg)
 
 Both screenshots show a disposable copy of this repository. In the example, `App.swift` was renamed and edited (`RM`), `Settings.swift` was staged as a new file and edited again (`AM`), and Git ignores `build` (−).
 
