@@ -1,0 +1,673 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 70;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09419A3E4B725C86C4C744A0 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992791C7AF9E566F4EE77D8D /* Status.swift */; };
+		15E1FD017AA90BC191875075 /* Git.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4704C89B10E0B0561D6C24E /* Git.swift */; };
+		161DC52B2397ADE2C1B5B076 /* BadgeImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630E3FDCCD558A8BE56C2049 /* BadgeImage.swift */; };
+		229F07271358CAA696E8B02E /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0E30CD2A38840462125678 /* Store.swift */; };
+		2AE2045130D5A72F00C02363 /* GitBadgesFinder.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2AE2044A30D5A72F00C02363 /* GitBadgesFinder.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		39C72B7962B1F7E5F24DA064 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992791C7AF9E566F4EE77D8D /* Status.swift */; };
+		493B6E420EBDD0F8049F1206 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0E30CD2A38840462125678 /* Store.swift */; };
+		6EF239722647F2C094BD9AAD /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C58ACA232D9823F65B83A037 /* Cocoa.framework */; };
+		82F113BD724B308B9087E031 /* GitBadgesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07FA9D82C6A311E485FBC40E /* GitBadgesTests.swift */; };
+		A7EE294A71338FB485771718 /* BadgeImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630E3FDCCD558A8BE56C2049 /* BadgeImage.swift */; };
+		AFF7EEE9F0C25987D9E35929 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C58ACA232D9823F65B83A037 /* Cocoa.framework */; };
+		B77214D1179DE7DF4B2994AF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0BABC59D8555CC91203A5E8 /* Assets.xcassets */; };
+		C9B2BDA09337C2D9E9CEFB89 /* GitBadgesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4B067C8A21A4334D3031F5 /* GitBadgesApp.swift */; };
+		D17BAAA356B7BFD1D1D14323 /* RepositoryMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CD35DB956AEAC281131D1D /* RepositoryMonitor.swift */; };
+		D2BFAAF9BE6E5D0894ACC1BA /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992791C7AF9E566F4EE77D8D /* Status.swift */; };
+		D7838298E00899227D3EABF4 /* Git.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4704C89B10E0B0561D6C24E /* Git.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2AE2044F30D5A72F00C02363 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4318E6C333C2C489C0F02540 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2AE2044930D5A72F00C02363;
+			remoteInfo = GitBadgesFinder;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2AE2045230D5A72F00C02363 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				2AE2045130D5A72F00C02363 /* GitBadgesFinder.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		07FA9D82C6A311E485FBC40E /* GitBadgesTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitBadgesTests.swift; sourceTree = "<group>"; };
+		1AE59BD430CF0191B9AFCE62 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		214A96417F96F65078E365E9 /* GitBadges.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GitBadges.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2AE2044A30D5A72F00C02363 /* GitBadgesFinder.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GitBadgesFinder.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		630E3FDCCD558A8BE56C2049 /* BadgeImage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BadgeImage.swift; sourceTree = "<group>"; };
+		992791C7AF9E566F4EE77D8D /* Status.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
+		B69C54067CC01635EC925FAA /* GitBadges.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = GitBadges.entitlements; sourceTree = "<group>"; };
+		BC0E30CD2A38840462125678 /* Store.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		C0BABC59D8555CC91203A5E8 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C58ACA232D9823F65B83A037 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		CE4B067C8A21A4334D3031F5 /* GitBadgesApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitBadgesApp.swift; sourceTree = "<group>"; };
+		E4704C89B10E0B0561D6C24E /* Git.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Git.swift; sourceTree = "<group>"; };
+		EC655F1D1778AEFDCDB63D68 /* GitBadgesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GitBadgesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F5CD35DB956AEAC281131D1D /* RepositoryMonitor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RepositoryMonitor.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		2AE2045530D5A72F00C02363 /* Exceptions for "GitBadgesFinder" folder in "GitBadgesFinder" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 2AE2044930D5A72F00C02363 /* GitBadgesFinder */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		2AE2044B30D5A72F00C02363 /* GitBadgesFinder */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2AE2045530D5A72F00C02363 /* Exceptions for "GitBadgesFinder" folder in "GitBadgesFinder" target */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = GitBadgesFinder;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2AE2044730D5A72F00C02363 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D79DC501F28DC6F011199C65 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AFF7EEE9F0C25987D9E35929 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E732BE342343F1808F172355 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EF239722647F2C094BD9AAD /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		82910EA4DC8334B2509EE048 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				07FA9D82C6A311E485FBC40E /* GitBadgesTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		AE1BA3F7728799F0F96A1C25 /* GitBadges */ = {
+			isa = PBXGroup;
+			children = (
+				CE4B067C8A21A4334D3031F5 /* GitBadgesApp.swift */,
+				E4704C89B10E0B0561D6C24E /* Git.swift */,
+				F5CD35DB956AEAC281131D1D /* RepositoryMonitor.swift */,
+				C0BABC59D8555CC91203A5E8 /* Assets.xcassets */,
+				1AE59BD430CF0191B9AFCE62 /* Info.plist */,
+			);
+			path = GitBadges;
+			sourceTree = "<group>";
+		};
+		B0C26904BDF7BD89E28B4129 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				DF795379104CD8DCD5CFE2C0 /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C0F00DBB1B1EE16CAB4306B5 = {
+			isa = PBXGroup;
+			children = (
+				2AE2044B30D5A72F00C02363 /* GitBadgesFinder */,
+				E358E87355E979D1A8E24120 /* Products */,
+				B0C26904BDF7BD89E28B4129 /* Frameworks */,
+				AE1BA3F7728799F0F96A1C25 /* GitBadges */,
+				F1264FB14853DAFF292AFCD7 /* Shared */,
+				B69C54067CC01635EC925FAA /* GitBadges.entitlements */,
+				82910EA4DC8334B2509EE048 /* Tests */,
+			);
+			sourceTree = "<group>";
+		};
+		DF795379104CD8DCD5CFE2C0 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				C58ACA232D9823F65B83A037 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		E358E87355E979D1A8E24120 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				214A96417F96F65078E365E9 /* GitBadges.app */,
+				2AE2044A30D5A72F00C02363 /* GitBadgesFinder.appex */,
+				EC655F1D1778AEFDCDB63D68 /* GitBadgesTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F1264FB14853DAFF292AFCD7 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				630E3FDCCD558A8BE56C2049 /* BadgeImage.swift */,
+				992791C7AF9E566F4EE77D8D /* Status.swift */,
+				BC0E30CD2A38840462125678 /* Store.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2AE2044930D5A72F00C02363 /* GitBadgesFinder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2AE2045630D5A72F00C02363 /* Build configuration list for PBXNativeTarget "GitBadgesFinder" */;
+			buildPhases = (
+				2AE2044630D5A72F00C02363 /* Sources */,
+				2AE2044730D5A72F00C02363 /* Frameworks */,
+				2AE2044830D5A72F00C02363 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2AE2044B30D5A72F00C02363 /* GitBadgesFinder */,
+			);
+			name = GitBadgesFinder;
+			productName = GitBadgesFinder;
+			productReference = 2AE2044A30D5A72F00C02363 /* GitBadgesFinder.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		6E6D22AD8A25EAA6A14692F3 /* GitBadges */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 422C797EFC01CB93FAC34DB2 /* Build configuration list for PBXNativeTarget "GitBadges" */;
+			buildPhases = (
+				EDFE4D54B69C4D5A8732C5CF /* Sources */,
+				D79DC501F28DC6F011199C65 /* Frameworks */,
+				B0A35C87A0DAD63D3A94F1B0 /* Resources */,
+				2AE2045230D5A72F00C02363 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2AE2045030D5A72F00C02363 /* PBXTargetDependency */,
+			);
+			name = GitBadges;
+			productName = GitBadges;
+			productReference = 214A96417F96F65078E365E9 /* GitBadges.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CB7CF8A1D774C97AD9103BDC /* GitBadgesTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9AEBB443DFBED35045B66A4C /* Build configuration list for PBXNativeTarget "GitBadgesTests" */;
+			buildPhases = (
+				F45E425446568032391CEB79 /* Sources */,
+				E732BE342343F1808F172355 /* Frameworks */,
+				F6645E1FF5BF32200BB79B72 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GitBadgesTests;
+			productName = GitBadgesTests;
+			productReference = EC655F1D1778AEFDCDB63D68 /* GitBadgesTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4318E6C333C2C489C0F02540 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					2AE2044930D5A72F00C02363 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = 0E87A7C6926252F59AF5C102 /* Build configuration list for PBXProject "GitBadges" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C0F00DBB1B1EE16CAB4306B5;
+			productRefGroup = E358E87355E979D1A8E24120 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6E6D22AD8A25EAA6A14692F3 /* GitBadges */,
+				2AE2044930D5A72F00C02363 /* GitBadgesFinder */,
+				CB7CF8A1D774C97AD9103BDC /* GitBadgesTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2AE2044830D5A72F00C02363 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0A35C87A0DAD63D3A94F1B0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B77214D1179DE7DF4B2994AF /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6645E1FF5BF32200BB79B72 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2AE2044630D5A72F00C02363 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A7EE294A71338FB485771718 /* BadgeImage.swift in Sources */,
+				D2BFAAF9BE6E5D0894ACC1BA /* Status.swift in Sources */,
+				229F07271358CAA696E8B02E /* Store.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDFE4D54B69C4D5A8732C5CF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C9B2BDA09337C2D9E9CEFB89 /* GitBadgesApp.swift in Sources */,
+				161DC52B2397ADE2C1B5B076 /* BadgeImage.swift in Sources */,
+				09419A3E4B725C86C4C744A0 /* Status.swift in Sources */,
+				493B6E420EBDD0F8049F1206 /* Store.swift in Sources */,
+				15E1FD017AA90BC191875075 /* Git.swift in Sources */,
+				D17BAAA356B7BFD1D1D14323 /* RepositoryMonitor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F45E425446568032391CEB79 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				82F113BD724B308B9087E031 /* GitBadgesTests.swift in Sources */,
+				39C72B7962B1F7E5F24DA064 /* Status.swift in Sources */,
+				D7838298E00899227D3EABF4 /* Git.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2AE2045030D5A72F00C02363 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2AE2044930D5A72F00C02363 /* GitBadgesFinder */;
+			targetProxy = 2AE2044F30D5A72F00C02363 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2AE2045330D5A72F00C02363 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_ENTITLEMENTS = GitBadges.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = Q28MAVBM8L;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GitBadgesFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = GitBadges;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ayush.GitBadges.GitBadgesFinder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2AE2045430D5A72F00C02363 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_ENTITLEMENTS = GitBadges.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = Q28MAVBM8L;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GitBadgesFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = GitBadges;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ayush.GitBadges.GitBadgesFinder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3F229A2FE9BB92F656ED3D75 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GitBadges.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = Q28MAVBM8L;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GitBadges/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = GitBadges;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ayush.GitBadges;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D37237FA107B3156BB233C52 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Q28MAVBM8L;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ayush.GitBadgesTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DDC4562D26B2E89E8CE31AC3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E7196AEF91E654662FA69E76 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GitBadges.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = Q28MAVBM8L;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GitBadges/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = GitBadges;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ayush.GitBadges;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E785A201F6A128E826FBE5C2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Q28MAVBM8L;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ayush.GitBadgesTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F679B20A64086B1F800C3E77 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0E87A7C6926252F59AF5C102 /* Build configuration list for PBXProject "GitBadges" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F679B20A64086B1F800C3E77 /* Debug */,
+				DDC4562D26B2E89E8CE31AC3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2AE2045630D5A72F00C02363 /* Build configuration list for PBXNativeTarget "GitBadgesFinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2AE2045330D5A72F00C02363 /* Debug */,
+				2AE2045430D5A72F00C02363 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		422C797EFC01CB93FAC34DB2 /* Build configuration list for PBXNativeTarget "GitBadges" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3F229A2FE9BB92F656ED3D75 /* Release */,
+				E7196AEF91E654662FA69E76 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9AEBB443DFBED35045B66A4C /* Build configuration list for PBXNativeTarget "GitBadgesTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D37237FA107B3156BB233C52 /* Release */,
+				E785A201F6A128E826FBE5C2 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4318E6C333C2C489C0F02540 /* Project object */;
+}

@@ -1,0 +1,100 @@
+import XCTest
+
+final class GitBadgesTests: XCTestCase {
+    func testStatusColumns() {
+        for (xy, expected) in [" M": Badge.modified, "M ": .modified, "A ": .added, "AM": .modified,
+                               " D": .deleted, "AD": .deleted, "D ": .deleted, " T": .typeChanged,
+                               "T ": .typeChanged, "R ": .renamed, "C ": .copied, "??": .untracked,
+                               "!!": .ignored] {
+            let pair = FileBadge(xy: xy)
+            XCTAssertEqual(pair?.working ?? pair?.staged, expected, xy)
+        }
+        XCTAssertNil(FileBadge(xy: "  "))
+        XCTAssertEqual(Badge.ignored.rawValue, "−")
+    }
+
+    func testUnmergedStates() {
+        for xy in ["DD", "AU", "UD", "UA", "DU", "AA", "UU"] {
+            XCTAssertEqual(FileBadge(xy: xy)?.working, .conflict, xy)
+        }
+    }
+
+    func testZeroTerminatedPathsAndRenames() {
+        let data = Data("R  new name\0 M old\0C  copy\0?? original\0??  a\nb\t雪\0".utf8)
+        let status = RepositoryStatus(porcelain: data)
+        XCTAssertEqual(status.files, ["new name": FileBadge(staged: .renamed), "copy": FileBadge(staged: .copied),
+                                      " a\nb\t雪": FileBadge(working: .untracked)])
+        XCTAssertEqual(status.changeCount, 3)
+    }
+
+    func testIgnoredOnlyAndMixedFolders() throws {
+        let status = RepositoryStatus(porcelain: Data("!! build/\0!! logs/file.log\0!! other/ignored\0 M other/m\0".utf8))
+        let cache = try JSONEncoder().encode(["/repo": status])
+        let index = BadgeIndex(try JSONDecoder().decode([String: RepositoryStatus].self, from: cache))
+        XCTAssertEqual(status.changeCount, 1)
+        XCTAssertEqual(index.badge(for: "/repo/build"), .ignored)
+        XCTAssertEqual(index.badge(for: "/repo/build/cache/deep.txt"), .ignored)
+        XCTAssertNil(index.badge(for: "/repo/build-old/file"))
+        XCTAssertEqual(index.badge(for: "/repo/logs/file.log"), .ignored)
+        XCTAssertNil(index.badge(for: "/repo/logs"))
+        XCTAssertEqual(index.badge(for: "/repo/other"), FileBadge(working: .modified))
+    }
+
+    func testNestedRootsAndPriority() {
+        let parent = RepositoryStatus(porcelain: Data("?? src/b\0UU src/deep/a\0 M src/c\0!! nested/\0".utf8))
+        let child = RepositoryStatus(porcelain: Data("A  item\0".utf8))
+        let index = BadgeIndex(["/repo": parent, "/repo/nested": child])
+        XCTAssertEqual(index.badge(for: "/repo/src"), FileBadge(working: .conflict))
+        XCTAssertNil(index.badge(for: "/repo/nested"))
+        XCTAssertEqual(index.badge(for: "/repo/nested/item"), FileBadge(staged: .added))
+        XCTAssertNil(index.badge(for: "/repo/nested/clean"))
+        XCTAssertNil(index.badge(for: "/repo-copy/src"))
+        XCTAssertNil(BadgeIndex([:]).badge(for: "/repo/src"))
+    }
+
+    func testDualBadgesAndStaging() {
+        let data = Data("AM new\0MM edited\0RM renamed\0old\0D  replaced\0?? replaced\0M  src/a\0 M src/b\0".utf8)
+        let status = RepositoryStatus(porcelain: data)
+        XCTAssertEqual(status.files["new"], FileBadge(staged: .added, working: .modified))
+        XCTAssertEqual(status.files["edited"], FileBadge(staged: .modified, working: .modified))
+        XCTAssertEqual(status.files["renamed"], FileBadge(staged: .renamed, working: .modified))
+        XCTAssertEqual(status.files["replaced"], FileBadge(staged: .deleted, working: .untracked))
+        XCTAssertNotEqual(status.files["src/a"]?.identifier, status.files["src/b"]?.identifier)
+        XCTAssertEqual(status.indexed["src"], FileBadge(staged: .modified, working: .modified))
+        XCTAssertEqual(status.changeCount, 6)
+    }
+
+    func testWorkingTreeWithRealGit() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try fm.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+        func run(_ args: String...) throws {
+            let git = Process()
+            git.executableURL = URL(fileURLWithPath: "/usr/bin/git")
+            git.currentDirectoryURL = root
+            git.arguments = args
+            try git.run()
+            git.waitUntilExit()
+            XCTAssertEqual(git.terminationStatus, 0)
+        }
+        func write(_ name: String, _ contents: String) throws {
+            try Data(contents.utf8).write(to: root.appendingPathComponent(name))
+        }
+        try run("init", "-q")
+        let sub = root.appendingPathComponent("out", isDirectory: true)
+        try fm.createDirectory(at: sub, withIntermediateDirectories: true)
+        try write(".gitignore", "out/\n")
+        try write("out/a", "ignored")
+        try write("badge-test.txt", "hello")
+        XCTAssertEqual(try Git.root(of: sub).path, root.resolvingSymlinksInPath().path)
+        let initial = try Git.status(at: root)
+        XCTAssertEqual(initial.files["out"], .ignored)
+        XCTAssertEqual(initial.files["badge-test.txt"], FileBadge(working: .untracked))
+        XCTAssertEqual(initial.changeCount, 2)
+        try run("add", "--", "badge-test.txt")
+        XCTAssertEqual(try Git.status(at: root).files["badge-test.txt"], FileBadge(staged: .added))
+        try write("badge-test.txt", "changed")
+        XCTAssertEqual(try Git.status(at: root).files["badge-test.txt"], FileBadge(staged: .added, working: .modified))
+    }
+}
