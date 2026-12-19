@@ -41,15 +41,16 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-fund --no-audit
-      - name: Fetch the current macOS preview and verify its checksum
+      - name: Fetch and verify the release, then stamp its version
         if: env.PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download --repo "$GITHUB_REPOSITORY" --dir public/downloads \
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir public/downloads \
             --pattern GitBadges.dmg --pattern GitBadges.dmg.sha256
-          cd public/downloads
-          sha256sum --check GitBadges.dmg.sha256
+          (cd public/downloads && sha256sum --check GitBadges.dmg.sha256)
+          node release.js "$tag"
       - run: npm test
       - name: Publish to Cloudflare Pages
         if: env.PUBLISH == 'true'

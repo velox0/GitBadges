@@ -38,13 +38,13 @@
     <section class="hero" id="preview">
       <div class="wrap split">
         <div class="intro">
-          <div class="eyebrow"><svg class="icon"><use href="#laptop"/></svg> macOS Finder extension</div>
+          <div class="eyebrow"><svg class="icon"><use href="#laptop"/></svg> macOS Finder extension <span class="version">v1.0.0</span></div>
           <h1>Git status,<br>right in <em>Finder.</em></h1>
           <p>See what’s modified, staged, or ignored with color-coded badges beside your files and folders.</p>
           <div class="actions">
             <a class="primary" href="/downloads/GitBadges.dmg" download>Download for macOS <svg class="icon"><use href="#down"/></svg></a>
           </div>
-          <small class="requirements">macOS 14+ · Apple silicon &amp; Intel · <a href="#setup">Unnotarized preview</a></small>
+          <small class="requirements">macOS 14+ · Apple silicon &amp; Intel · <a href="#setup">Not notarized</a></small>
         </div>
         <div class="preview" aria-label="Interactive Finder preview">
           <div class="finder">
@@ -96,13 +96,13 @@
       <div class="wrap section setup-grid">
         <div><div class="kicker">Setup guide</div><h2>Get set up.</h2>
           <p>Open the DMG and drag GitBadges into Applications. You’ll need Git from Xcode or the Command Line Tools.</p>
-          <p>This preview is ad hoc signed and hasn’t been notarized by Apple. macOS may block it from opening.</p>
+          <p>GitBadges is ad hoc signed and hasn’t been notarized by Apple. macOS may block it from opening.</p>
           <p><a class="checksum" href="/downloads/GitBadges.dmg.sha256" download>Download SHA-256 checksum</a></p>
         </div>
         <ol>
-          <li><h3>Enable the Finder extension</h3><p>Open GitBadges and click the extension status under its name. Turn on GitBadges in System Settings.</p></li>
+          <li><h3>Enable the Finder extension</h3><p>Open GitBadges and click <strong>Check Setup</strong> to verify Git and enable the Finder extension in System Settings.</p></li>
           <li><h3>Add a repository</h3><p>Choose <strong>Add Repository</strong> for one project. To import several at once, use <strong>Add Folder…</strong> to scan a trusted folder and its subfolders for Git repositories.</p></li>
-          <li><h3>Keep GitBadges running</h3><p>Close the window and use the menu bar icon to reopen it. GitBadges checks for changes locally and shares cached results with Finder.</p></li>
+          <li><h3>Keep GitBadges running</h3><p>Close the window to keep badges up to date in the background. Turn on <strong>Launch at Login</strong> in Check Setup to start GitBadges automatically.</p></li>
         </ol>
       </div>
     </section>

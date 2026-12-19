@@ -1,6 +1,10 @@
 import XCTest
 
 final class GitBadgesTests: XCTestCase {
+    func testSetupCanReadInstalledGitVersion() throws {
+        XCTAssertTrue(try Git.version().first?.isNumber == true)
+    }
+
     func testStatusColumns() {
         for (xy, expected) in [" M": Badge.modified, "M ": .modified, "A ": .added, "AM": .modified,
                                " D": .deleted, "AD": .deleted, "D ": .deleted, " T": .typeChanged,

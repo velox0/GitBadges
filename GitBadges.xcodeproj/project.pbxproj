@@ -21,6 +21,7 @@
 		B77214D1179DE7DF4B2994AF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0BABC59D8555CC91203A5E8 /* Assets.xcassets */; };
 		C9B2BDA09337C2D9E9CEFB89 /* GitBadgesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4B067C8A21A4334D3031F5 /* GitBadgesApp.swift */; };
 		D17BAAA356B7BFD1D1D14323 /* RepositoryMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CD35DB956AEAC281131D1D /* RepositoryMonitor.swift */; };
+		9FBC4394921AD028BC01FCC7 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63B16893D0A819BC345BE435 /* SetupView.swift */; };
 		D2BFAAF9BE6E5D0894ACC1BA /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992791C7AF9E566F4EE77D8D /* Status.swift */; };
 		D7838298E00899227D3EABF4 /* Git.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4704C89B10E0B0561D6C24E /* Git.swift */; };
 /* End PBXBuildFile section */
@@ -64,6 +65,7 @@
 		E4704C89B10E0B0561D6C24E /* Git.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Git.swift; sourceTree = "<group>"; };
 		EC655F1D1778AEFDCDB63D68 /* GitBadgesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GitBadgesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F5CD35DB956AEAC281131D1D /* RepositoryMonitor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RepositoryMonitor.swift; sourceTree = "<group>"; };
+		63B16893D0A819BC345BE435 /* SetupView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -133,6 +135,7 @@
 				CE4B067C8A21A4334D3031F5 /* GitBadgesApp.swift */,
 				E4704C89B10E0B0561D6C24E /* Git.swift */,
 				F5CD35DB956AEAC281131D1D /* RepositoryMonitor.swift */,
+				63B16893D0A819BC345BE435 /* SetupView.swift */,
 				C0BABC59D8555CC91203A5E8 /* Assets.xcassets */,
 				1AE59BD430CF0191B9AFCE62 /* Info.plist */,
 			);
@@ -328,6 +331,7 @@
 				493B6E420EBDD0F8049F1206 /* Store.swift in Sources */,
 				15E1FD017AA90BC191875075 /* Git.swift in Sources */,
 				D17BAAA356B7BFD1D1D14323 /* RepositoryMonitor.swift in Sources */,
+				9FBC4394921AD028BC01FCC7 /* SetupView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -361,7 +365,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = Q28MAVBM8L;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -379,7 +383,7 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.velox0.gitbadges.finder;
 				PRODUCT_NAME = GitBadgesSync;
 				SDKROOT = macosx;
@@ -402,7 +406,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = Q28MAVBM8L;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -420,7 +424,7 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.velox0.gitbadges.finder;
 				PRODUCT_NAME = GitBadgesSync;
 				SDKROOT = macosx;
@@ -441,7 +445,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = Q28MAVBM8L;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -452,7 +456,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.velox0.gitbadges;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
@@ -535,7 +539,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = Q28MAVBM8L;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -546,7 +550,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.velox0.gitbadges;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;

@@ -19,7 +19,13 @@ xcodebuild -quiet -project GitBadges.xcodeproj -scheme GitBadges \
 
 mkdir "$stage"
 ditto "$tmp/build/Build/Products/Release/GitBadges.app" "$app"
+version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")
+if [[ "${GITHUB_REF_TYPE:-}" == tag && "${GITHUB_REF_NAME:-}" != "v$version" ]]; then
+    echo "Release tag ${GITHUB_REF_NAME:-} does not match app version v$version" >&2
+    exit 1
+fi
 for bundle in "$app" "$plugin"; do
+    test "$(plutil -extract CFBundleShortVersionString raw "$bundle/Contents/Info.plist")" = "$version"
     plutil -remove BadgeGroup "$bundle/Contents/Info.plist"
     binary="$bundle/Contents/MacOS/$(plutil -extract CFBundleExecutable raw "$bundle/Contents/Info.plist")"
     for arch in arm64 x86_64; do

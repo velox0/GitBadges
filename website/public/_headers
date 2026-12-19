@@ -13,3 +13,5 @@
   Content-Type: text/plain; charset=utf-8
   Content-Disposition: attachment; filename="GitBadges.dmg.sha256"
   Cache-Control: no-store
+/version.svg
+  Cache-Control: no-cache, must-revalidate

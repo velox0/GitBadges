@@ -40,11 +40,31 @@ test('serve only public files', async () => {
   }
 });
 
-test('the preview links match the files published by Actions', async () => {
+test('the download links match the files published by Actions', async () => {
   const {body} = await app.inject('/');
   const headers = await readFile('public/_headers', 'utf8');
   const links = [...body.matchAll(/href="(\/downloads\/[^"]+)" download/g)].map(match => match[1]);
   assert.deepEqual(links, ['/downloads/GitBadges.dmg', '/downloads/GitBadges.dmg.sha256']);
   for (const link of links) assert.ok(headers.includes('filename="' + link.split('/').pop() + '"'));
   assert.match(body, /hasn’t been notarized/);
+});
+
+test('the README badge and website follow the release that was downloaded', async t => {
+  const { stampRelease } = await import('./release.js');
+  const { copyFile, mkdtemp, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { pathToFileURL } = await import('node:url');
+  const temp = await mkdtemp(tmpdir() + '/gitbadges-site-');
+  t.after(() => rm(temp, {recursive:true, force:true}));
+  const root = pathToFileURL(temp + '/');
+  for (const file of ['index.html', 'version.svg']) await copyFile('public/' + file, new URL(file, root));
+  for (const [tag, label] of [['preview-4','preview 4'],['v1.0.0','v1.0.0'],['v12.3.45','v12.3.45']]) {
+    await stampRelease(tag, root);
+    const page = await readFile(new URL('index.html', root), 'utf8');
+    const badge = await readFile(new URL('version.svg', root), 'utf8');
+    assert.ok(page.includes('class="version">' + label + '</span>'));
+    assert.ok(badge.includes('>' + label + '</text>'));
+    assert.ok(badge.includes('GitBadges ' + label + '</title>'));
+  }
+  await assert.rejects(stampRelease('unexpected', root), /Unexpected release tag/);
 });

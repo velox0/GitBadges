@@ -56,7 +56,7 @@ jobs:
           fi
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" "${options[@]}" \
             --latest --title "GitBadges $tag" \
-            --notes "Universal macOS 14+ preview. Ad hoc signed and not notarized." \
+            --notes "Universal app for macOS 14 and later. Ad hoc signed and not notarized." \
             GitBadges.dmg GitBadges.dmg.sha256
 
   publish-website:

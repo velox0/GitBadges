@@ -44,6 +44,8 @@ final class RepositoryMonitor: ObservableObject {
     @Published private(set) var enabled = FIFinderSyncController.isExtensionEnabled
     @Published private(set) var scanning = Set<String>()
     @Published private(set) var lastUpdate: Date?
+    @Published private(set) var saving = false
+    @Published private(set) var saveError: String?
     @Published private(set) var discovery: Task<Git.Discovery, Error>?
     private let gitQueue: OperationQueue = {
         let queue = OperationQueue()
@@ -130,6 +132,7 @@ final class RepositoryMonitor: ObservableObject {
 
     func refresh() {
         checkExtension()
+        if paths.isEmpty { publish() }
         for path in paths { scan(path) }
     }
 
@@ -194,13 +197,19 @@ final class RepositoryMonitor: ObservableObject {
         let snapshot = statuses
         guard published != snapshot else { return }
         published = snapshot
+        saving = true
         writer.async { [weak self] in
-            do { try Store.save(snapshot) }
-            catch {
-                let detail = error.localizedDescription
-                DispatchQueue.main.async { [weak self] in
-                    self?.published = nil
-                    self?.message = "Couldn’t update Finder. " + detail
+            let result = Result { try Store.save(snapshot) }
+            DispatchQueue.main.async { [weak self] in
+                guard let self, self.published == snapshot else { return }
+                self.saving = false
+                switch result {
+                case .success:
+                    self.saveError = nil
+                case .failure(let error):
+                    self.published = nil
+                    self.saveError = error.localizedDescription
+                    self.message = "Couldn’t update Finder. " + error.localizedDescription
                 }
             }
         }

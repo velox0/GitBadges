@@ -17,6 +17,9 @@ struct GitBadgesApp: App {
         .defaultSize(width: 630, height: 468)
         .windowStyle(.hiddenTitleBar)
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About GitBadges") { showAbout() }
+            }
             CommandGroup(replacing: .newItem) {
                 Button("Add Repository…") { chooseRepository(monitor) }
                     .keyboardShortcut("o")
@@ -28,10 +31,24 @@ struct GitBadgesApp: App {
             }
         }
 
+        Window("Check Setup", id: "setup") {
+            SetupView(monitor: monitor)
+        }
+        .windowResizability(.contentSize)
+
         MenuBarExtra("GitBadges", systemImage: "point.3.connected.trianglepath.dotted") {
             StatusMenu(monitor: monitor)
         }
     }
+}
+
+@MainActor
+private func showAbout() {
+    NSApp.activate()
+    NSApp.orderFrontStandardAboutPanel(options: [
+        .applicationVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
+        .version: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
+    ])
 }
 
 private struct StatusMenu: View {
@@ -51,6 +68,12 @@ private struct StatusMenu: View {
             .disabled(monitor.discovery != nil)
         Button("Refresh Status") { monitor.refresh() }
             .keyboardShortcut("r")
+        Divider()
+        Button("Check Setup…") {
+            NSApp.activate()
+            openWindow(id: "setup")
+        }
+        Button("About GitBadges") { showAbout() }
         Divider()
         Button("Quit GitBadges") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
@@ -82,6 +105,7 @@ private func chooseRepository(_ monitor: RepositoryMonitor, recursive: Bool = fa
 
 private struct Dashboard: View {
     @ObservedObject var monitor: RepositoryMonitor
+    @Environment(\.openWindow) private var openWindow
     @Environment(\.scenePhase) private var phase
     @State private var appearance = BadgeAppearance.current
 
@@ -162,7 +186,9 @@ private struct Dashboard: View {
             }.font(.callout).foregroundStyle(.secondary).padding(.horizontal, 27).padding(.vertical, 13)
             Divider()
             HStack {
-                Text("Keep GitBadges running to update Finder.")
+                Button { openWindow(id: "setup") } label: {
+                    Label("Check Setup", systemImage: "stethoscope")
+                }.buttonStyle(.link)
                 Spacer()
                 if monitor.discovery != nil {
                     Text("Finding repositories…")

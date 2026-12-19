@@ -27,6 +27,15 @@ enum Git {
         return data
     }
 
+    static func version() throws -> String {
+        let data = try run(URL(fileURLWithPath: "/"), ["--version"])
+        let output = String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard output.hasPrefix("git version ") else {
+            throw Failure(message: "Git did not report a version.")
+        }
+        return String(output.dropFirst("git version ".count))
+    }
+
     static func root(of folder: URL) throws -> URL {
         var data = try run(folder, ["rev-parse", "--show-toplevel"])
         if data.last == 10 { data.removeLast() }
