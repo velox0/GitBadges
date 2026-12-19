@@ -24,6 +24,6 @@ The Xcode build writes an atomic snapshot of repository paths and status codes t
 
 The workflow runs the tests, builds both architectures, checks the ad hoc signatures and verifies the disk image. The `GitBadges-macOS` artifact contains the DMG and SHA-256 checksum. Each published release updates the download on the website.
 
-To reproduce the preview on a Mac with Xcode, run `distribution/package.sh /tmp/GitBadges-dist`.
+To build the installer on a Mac with Xcode, run `distribution/package.sh /tmp/GitBadges-dist`. The script installs hash-pinned packaging dependencies in a temporary Python environment. It renders the artwork in `distribution/Background.swift` at 1× and 2×, then uses `distribution/layout.py` to position the icons and set the mounted volume icon. Keep the arrow and icon centers aligned when editing the layout. Packaging mounts the finished image read-only to verify the artwork, volume icon, Applications link and app signature.
 
 For local site previews and Cloudflare deployment, see the [website guide](../website/README.md).

@@ -37,10 +37,27 @@ done
 codesign --force --sign - --entitlements distribution/Finder.entitlements "$plugin"
 codesign --force --sign - "$app"
 codesign --verify --strict --deep "$app"
-ln -s /Applications "$stage/Applications"
-hdiutil create -ov -volname GitBadges -fs HFS+ -format UDZO \
-    -srcfolder "$stage" "$output/GitBadges.dmg"
+
+# Write Finder's layout directly so CI needs no running Finder or UI scripting.
+/usr/bin/python3 -m venv "$tmp/env"
+"$tmp/env/bin/python" -m pip install --quiet --disable-pip-version-check \
+    --only-binary=:all: --require-hashes -r distribution/requirements.txt
+xcrun swift distribution/Background.swift "$tmp"
+"$tmp/env/bin/dmgbuild" -s distribution/layout.py -D app="$app" \
+    -D background="$tmp/background.png" GitBadges "$output/GitBadges.dmg"
 cd "$output"
 hdiutil verify GitBadges.dmg
+(
+    mount="$tmp/mount"
+    mkdir "$mount"
+    hdiutil attach -readonly -nobrowse -mountpoint "$mount" GitBadges.dmg
+    trap 'hdiutil detach "$mount"' EXIT
+    test "$(readlink "$mount/Applications")" = /Applications
+    test -s "$mount/.DS_Store"
+    test -s "$mount/.background.tiff"
+    test "$(GetFileInfo -aC "$mount")" = 1
+    cmp "$mount/.VolumeIcon.icns" "$app/Contents/Resources/AppIcon.icns"
+    codesign --verify --strict --deep "$mount/GitBadges.app"
+)
 test "$(stat -f %z GitBadges.dmg)" -le 26214400
 shasum -a 256 GitBadges.dmg > GitBadges.dmg.sha256
