@@ -36,24 +36,43 @@ final class GitBadgesTests: XCTestCase {
         let cache = try JSONEncoder().encode(["/repo": status])
         let index = BadgeIndex(try JSONDecoder().decode([String: RepositoryStatus].self, from: cache))
         XCTAssertEqual(status.changeCount, 1)
-        XCTAssertEqual(index.badge(for: "/repo/build"), .ignored)
-        XCTAssertEqual(index.badge(for: "/repo/build/cache/deep.txt"), .ignored)
-        XCTAssertNil(index.badge(for: "/repo/build-old/file"))
-        XCTAssertEqual(index.badge(for: "/repo/logs/file.log"), .ignored)
-        XCTAssertNil(index.badge(for: "/repo/logs"))
-        XCTAssertEqual(index.badge(for: "/repo/other"), FileBadge(working: .modified))
+        XCTAssertEqual(index.lookup("/repo/build").badge, .status(.ignored))
+        XCTAssertEqual(index.lookup("/repo/build/cache/deep.txt").badge, .status(.ignored))
+        XCTAssertNil(index.lookup("/repo/build-old/file").badge)
+        XCTAssertEqual(index.lookup("/repo/logs/file.log").badge, .status(.ignored))
+        XCTAssertNil(index.lookup("/repo/logs").badge)
+        XCTAssertEqual(index.lookup("/repo/other").badge, .status(FileBadge(working: .modified)))
+    }
+
+    func testRepositoryFoldersInFinder() {
+        let clean = RepositoryStatus()
+        let dirty = RepositoryStatus(porcelain: Data(" M file\0".utf8))
+        let index = BadgeIndex(["/projects/one": clean, "/projects/two": dirty])
+        XCTAssertEqual(index.finderDirectories, [URL(fileURLWithPath: "/projects", isDirectory: true)])
+        XCTAssertEqual(index.lookup("/projects/one").badge, .repository)
+        XCTAssertEqual(index.lookup("/projects/two").badge, .repository)
+        XCTAssertNil(index.lookup("/projects").badge)
+        XCTAssertFalse(index.lookup("/projects/other").managed)
+        XCTAssertFalse(index.lookup("/projects/other/file").managed)
+        XCTAssertTrue(index.lookup("/projects/one/clean").managed)
+        XCTAssertNil(index.lookup("/projects/one/clean").badge)
+        XCTAssertEqual(index.lookup("/projects/two/file").badge, .status(FileBadge(working: .modified)))
+        let removed = BadgeIndex(["/projects/one": clean])
+        XCTAssertFalse(removed.lookup("/projects/two").managed)
+        XCTAssertTrue(BadgeIndex([:]).finderDirectories.isEmpty)
     }
 
     func testNestedRootsAndPriority() {
         let parent = RepositoryStatus(porcelain: Data("?? src/b\0UU src/deep/a\0 M src/c\0!! nested/\0".utf8))
         let child = RepositoryStatus(porcelain: Data("A  item\0".utf8))
         let index = BadgeIndex(["/repo": parent, "/repo/nested": child])
-        XCTAssertEqual(index.badge(for: "/repo/src"), FileBadge(working: .conflict))
-        XCTAssertNil(index.badge(for: "/repo/nested"))
-        XCTAssertEqual(index.badge(for: "/repo/nested/item"), FileBadge(staged: .added))
-        XCTAssertNil(index.badge(for: "/repo/nested/clean"))
-        XCTAssertNil(index.badge(for: "/repo-copy/src"))
-        XCTAssertNil(BadgeIndex([:]).badge(for: "/repo/src"))
+        XCTAssertEqual(index.lookup("/repo/src").badge, .status(FileBadge(working: .conflict)))
+        XCTAssertEqual(index.lookup("/repo/nested").badge, .repository)
+        XCTAssertEqual(BadgeIndex(["/repo": parent]).lookup("/repo/nested").badge, .status(.ignored))
+        XCTAssertEqual(index.lookup("/repo/nested/item").badge, .status(FileBadge(staged: .added)))
+        XCTAssertNil(index.lookup("/repo/nested/clean").badge)
+        XCTAssertNil(index.lookup("/repo-copy/src").badge)
+        XCTAssertNil(BadgeIndex([:]).lookup("/repo/src").badge)
     }
 
     func testDualBadgesAndStaging() {
@@ -70,10 +89,12 @@ final class GitBadgesTests: XCTestCase {
 
     func testFinderTemporaryPaths() {
         let index = BadgeIndex(["/tmp/repo": RepositoryStatus(porcelain: Data("AM file\0".utf8))])
-        XCTAssertTrue(index.roots.contains("/private/tmp/repo"))
-        XCTAssertEqual(index.badge(for: "/private/tmp/repo/file"), FileBadge(xy: "AM"))
-        XCTAssertEqual(index.badge(for: "/tmp/repo/file"), FileBadge(xy: "AM"))
-        XCTAssertNil(index.badge(for: "/private/tmp/repo2/file"))
+        XCTAssertTrue(index.finderDirectories.contains(URL(fileURLWithPath: "/private/tmp", isDirectory: true)))
+        XCTAssertEqual(index.lookup("/private/tmp/repo").badge, .repository)
+        XCTAssertEqual(index.lookup("/tmp/repo").badge, .repository)
+        XCTAssertEqual(index.lookup("/private/tmp/repo/file").badge, .status(FileBadge(staged: .added, working: .modified)))
+        XCTAssertEqual(index.lookup("/tmp/repo/file").badge, .status(FileBadge(staged: .added, working: .modified)))
+        XCTAssertNil(index.lookup("/private/tmp/repo2/file").badge)
     }
 
     func testWorkingTreeWithRealGit() throws {

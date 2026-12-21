@@ -121,6 +121,26 @@ struct RepositoryStatus: Codable, Equatable {
     }
 }
 
+/// A repository marker belongs to Finder, never to Git's status columns.
+enum FinderBadge: Hashable {
+    case repository
+    case status(FileBadge)
+
+    var identifier: String {
+        switch self {
+        case .repository: "repository"
+        case .status(let badge): badge.identifier
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .repository: "Git repository"
+        case .status(let badge): badge.label
+        }
+    }
+}
+
 struct BadgeIndex {
     private struct Tree {
         let entries: [String: FileBadge]
@@ -140,7 +160,9 @@ struct BadgeIndex {
 
     private let trees: [String: Tree]
 
-    var roots: Set<String> { Set(trees.keys) }
+    // Finder requests badges for items inside a monitored directory. Include
+    // each root's parent so Finder can badge the folder before it is opened.
+    let finderDirectories: Set<URL>
 
     init(_ repositories: [String: RepositoryStatus]) {
         var indexed = repositories.mapValues { Tree(entries: $0.indexed, ignoredFolders: $0.ignoredFolders) }
@@ -150,18 +172,22 @@ struct BadgeIndex {
             indexed["/private" + path] = tree
         }
         trees = indexed
+        finderDirectories = Set(indexed.keys.map {
+            URL(fileURLWithPath: $0, isDirectory: true).deletingLastPathComponent()
+        })
     }
 
     /// Walk ancestors to find the nearest registered root, even for nested repos.
-    func badge(for path: String) -> FileBadge? {
-        if trees[path] != nil { return nil }
+    func lookup(_ path: String) -> (managed: Bool, badge: FinderBadge?) {
+        if trees[path] != nil { return (true, .repository) }
         var parent = path[...]
         while let slash = parent.lastIndex(of: "/") {
             parent = parent[..<slash]
             if let tree = trees[parent.isEmpty ? "/" : String(parent)] {
-                return tree.lookup(String(path[path.index(after: slash)...]))
+                let status = tree.lookup(String(path[path.index(after: slash)...]))
+                return (true, status.map(FinderBadge.status))
             }
         }
-        return nil
+        return (false, nil)
     }
 }

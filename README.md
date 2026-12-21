@@ -49,4 +49,4 @@ An underline marks a staged change. When both columns have changes, the left let
 | MM | Staged edits plus further unstaged edits |
 | RM | Renamed in the index, then edited |
 
-Clean items have no badge. Folder badges summarize the highest-priority change in each column, which can come from different files. Conflicts take precedence over other changes. Ignored files do not affect parent folders or change counts. Each changed path counts once.
+The Git icon marks each monitored repository’s root folder, even when the working tree is clean. Inside the repository, clean items have no badge. Folder badges summarize the highest-priority change in each column, which can come from different files. Conflicts take precedence over other changes. Ignored files do not affect parent folders or change counts. Each changed path counts once.

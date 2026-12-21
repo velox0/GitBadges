@@ -8,7 +8,7 @@ final class FinderSync: FIFinderSync {
     private var appearance = BadgeAppearance.current
     private var appearanceTimer: Timer?
     private var revision = 0
-    private var registered = Set<FileBadge>()
+    private var registered = Set<FinderBadge>()
     private var requested: [URL: String] = [:]
     private let reader = DispatchQueue(label: "com.velox0.gitbadges.reader", qos: .userInitiated)
     private var changes: DispatchSourceFileSystemObject?
@@ -16,8 +16,9 @@ final class FinderSync: FIFinderSync {
 
     override init() {
         super.init()
+        _ = register(.repository)
         for badge in Badge.allCases {
-            _ = register(FileBadge(working: badge))
+            _ = register(.status(FileBadge(working: badge)))
         }
         controller.directoryURLs = []
         observeCache()
@@ -36,7 +37,7 @@ final class FinderSync: FIFinderSync {
         appearance = next
         revision += 1
         registered.removeAll()
-        apply(index, roots: controller.directoryURLs ?? [])
+        apply(index)
     }
 
     // Watch the directory because the app replaces the snapshot atomically.
@@ -69,8 +70,7 @@ final class FinderSync: FIFinderSync {
             do {
                 let snapshot = try Store.load()
                 let index = BadgeIndex(snapshot)
-                let roots = Set(index.roots.map { URL(fileURLWithPath: $0, isDirectory: true) })
-                DispatchQueue.main.async { [weak self] in self?.apply(index, roots: roots) }
+                DispatchQueue.main.async { [weak self] in self?.apply(index) }
             } catch {
                 self?.log.error("Cannot read GitBadges cache: \(error.localizedDescription)")
             }
@@ -78,7 +78,7 @@ final class FinderSync: FIFinderSync {
     }
 
     // Only register combinations that occur, once per appearance.
-    private func register(_ badge: FileBadge?) -> String {
+    private func register(_ badge: FinderBadge?) -> String {
         guard let badge else { return "" }
         let identifier = "v2-\(revision)-" + badge.identifier
         if registered.insert(badge).inserted {
@@ -87,27 +87,30 @@ final class FinderSync: FIFinderSync {
         return identifier
     }
 
-    private func apply(_ next: BadgeIndex, roots: Set<URL>) {
+    private func apply(_ next: BadgeIndex) {
         index = next
         for url in Array(requested.keys) {
-            let identifier = register(index.badge(for: url.path))
-            if requested[url] != identifier {
-                controller.setBadgeIdentifier(identifier, for: url)
-                requested[url] = identifier
-            }
+            updateBadge(for: url, initial: false)
         }
-        if roots != controller.directoryURLs {
-            requested = requested.filter { entry in
-                roots.contains { $0.path == "/" || entry.key.path.hasPrefix($0.path + "/") }
-            }
-            controller.directoryURLs = roots
+        if index.finderDirectories != controller.directoryURLs {
+            controller.directoryURLs = index.finderDirectories
         }
     }
 
     override func requestBadgeIdentifier(for url: URL) {
-        let identifier = register(index.badge(for: url.path))
-        requested[url] = identifier
-        controller.setBadgeIdentifier(identifier, for: url)
+        updateBadge(for: url, initial: true)
+    }
+
+    private func updateBadge(for url: URL, initial: Bool) {
+        let item = index.lookup(url.path)
+        let identifier = register(item.badge)
+        if (initial && item.managed) || (requested[url] ?? "") != identifier {
+            controller.setBadgeIdentifier(identifier, for: url)
+        }
+        // A visible sibling can become a repository without changing the
+        // watched directories. Skip requests deeper in unrelated trees.
+        let track = item.managed || index.finderDirectories.contains(url.deletingLastPathComponent())
+        requested[url] = track ? identifier : nil
     }
 
     override func endObservingDirectory(at url: URL) {

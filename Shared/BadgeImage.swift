@@ -15,11 +15,12 @@ struct BadgeAppearance: Equatable {
         return BadgeAppearance(dark: dark, accent: accent)
     }
 
+    var tint: NSColor? {
+        accent?.blended(withFraction: dark ? 0.32 : 0.38, of: dark ? .white : .black) ?? accent
+    }
+
     func ink(_ badge: Badge) -> NSColor {
-        if let accent {
-            return accent.blended(withFraction: dark ? 0.32 : 0.38, of: dark ? .white : .black) ?? accent
-        }
-        return badge.color(dark: dark)
+        tint ?? badge.color(dark: dark)
     }
 }
 
@@ -40,6 +41,50 @@ extension Badge {
         return NSColor(srgbRed: CGFloat(rgb >> 16) / 255,
                        green: CGFloat((rgb >> 8) & 255) / 255,
                        blue: CGFloat(rgb & 255) / 255, alpha: 1)
+    }
+}
+
+extension FinderBadge {
+    func image(for appearance: BadgeAppearance) -> NSImage {
+        switch self {
+        case .status(let badge):
+            return badge.image(for: appearance)
+        case .repository:
+            return NSImage(size: NSSize(width: 128, height: 128), flipped: false) { bounds in
+                guard let context = NSGraphicsContext.current?.cgContext else { return false }
+                let orange = NSColor(srgbRed: 0.94, green: 0.31, blue: 0.20, alpha: 1)
+                let ink = appearance.dark && appearance.accent != nil ? NSColor.black : .white
+
+                context.saveGState()
+                context.translateBy(x: bounds.midX, y: bounds.midY)
+                context.rotate(by: .pi / 4)
+                let diamond = NSBezierPath(roundedRect: NSRect(x: -46, y: -46, width: 92, height: 92),
+                                           xRadius: 10, yRadius: 10)
+                (appearance.tint ?? orange).setFill()
+                diamond.fill()
+                ink.setStroke()
+                diamond.lineWidth = 4
+                diamond.stroke()
+                context.restoreGState()
+
+                let fork = NSPoint(x: 52, y: 84)
+                let tip = NSPoint(x: 89, y: 47)
+                let base = NSPoint(x: 52, y: 35)
+                let branch = NSBezierPath()
+                branch.move(to: NSPoint(x: 36, y: 100))
+                branch.line(to: tip)
+                branch.move(to: fork)
+                branch.line(to: base)
+                branch.lineWidth = 11
+                ink.setStroke()
+                branch.stroke()
+                ink.setFill()
+                for point in [fork, tip, base] {
+                    NSBezierPath(ovalIn: NSRect(x: point.x - 12, y: point.y - 12, width: 24, height: 24)).fill()
+                }
+                return true
+            }
+        }
     }
 }
 

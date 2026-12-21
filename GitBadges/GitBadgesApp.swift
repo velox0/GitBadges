@@ -215,6 +215,11 @@ private struct Dashboard: View {
         let count = monitor.statuses[path]?.changeCount ?? 0
         return HStack(spacing: 12) {
             Image(systemName: "folder.fill").font(.system(size: 26)).foregroundStyle(.blue.gradient)
+                .overlay(alignment: .bottomTrailing) {
+                    Image(nsImage: FinderBadge.repository.image(for: appearance))
+                        .resizable().frame(width: 16, height: 16).offset(x: 3, y: 2)
+                        .accessibilityHidden(true)
+                }
             VStack(alignment: .leading, spacing: 4) {
                 Text(url.lastPathComponent).fontWeight(.semibold).lineLimit(1)
                 Text((path as NSString).abbreviatingWithTildeInPath)
