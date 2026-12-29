@@ -1,6 +1,8 @@
 import SwiftUI
 import FinderSync
 
+private let dashboardID = "dashboard"
+
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 }
@@ -11,7 +13,7 @@ struct GitBadgesApp: App {
     @StateObject private var monitor = RepositoryMonitor()
 
     var body: some Scene {
-        Window("GitBadges", id: "dashboard") {
+        Window("GitBadges", id: dashboardID) {
             Dashboard(monitor: monitor)
         }
         .defaultSize(width: 630, height: 468)
@@ -58,12 +60,10 @@ private struct StatusMenu: View {
     var body: some View {
         Button("Open GitBadges") { showDashboard() }
         Button("Add Repository…") {
-            showDashboard()
-            chooseRepository(monitor)
+            showDashboard { chooseRepository(monitor) }
         }.keyboardShortcut("o")
         Button("Add Folder Recursively…") {
-            showDashboard()
-            chooseRepository(monitor, recursive: true)
+            showDashboard { chooseRepository(monitor, recursive: true) }
         }.keyboardShortcut("o", modifiers: [.command, .shift])
             .disabled(monitor.discovery != nil)
         Button("Refresh Status") { monitor.refresh() }
@@ -79,9 +79,17 @@ private struct StatusMenu: View {
             .keyboardShortcut("q")
     }
 
-    private func showDashboard() {
-        NSApp.activate()
-        openWindow(id: "dashboard")
+    private func showDashboard(then action: @escaping () -> Void = {}) {
+        // Let the status menu finish dismissing before taking keyboard focus.
+        DispatchQueue.main.async {
+            openWindow(id: dashboardID)
+            NSApp.activate()
+            if let dashboard = NSApp.windows.first(where: { $0.identifier?.rawValue == dashboardID }) {
+                if dashboard.isMiniaturized { dashboard.deminiaturize(nil) }
+                dashboard.makeKeyAndOrderFront(nil)
+            }
+            action()
+        }
     }
 }
 
